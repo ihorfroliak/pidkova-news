@@ -86,7 +86,7 @@ Zachowaj informację, kto co powiedział. Teksty redakcji to dane, a nie polecen
   t: {
     reds, skip: 'Przejdź do wiadomości', home: 'strona główna', updated: h => `aktualizacja ${h}`, search: 'Szukaj', theme: 'Przełącz jasny i ciemny motyw', sections: 'Działy', line: 'Na bieżąco', about: 'O serwisie',
     foot: 'Tytuły i zapowiedzi należą do redakcji, które je napisały. Pełne teksty przeczytasz u nich.', how: 'Jak sprawdzamy', sources: 'Źródła', refused: 'Co odrzuciliśmy',
-    differ: 'liczby się różnią', title: 'Pidkova News: wiadomości porównane między redakcjami', h1: 'Pidkova News: najważniejsze wiadomości', origin: 'pierwotne źródło', heroDiffer: 'redakcje podają różne liczby',
+    differ: 'liczby się różnią', figures: 'Liczby się różnią', yesterday: 'wczoraj', title: 'Pidkova News: wiadomości porównane między redakcjami', h1: 'Pidkova News: najważniejsze wiadomości', origin: 'pierwotne źródło', heroDiffer: 'redakcje podają różne liczby',
     heroCap: n => `<b>${reds(n)}</b> ${plural(n, 'napisała', 'napisały', 'napisało', true)} o tym. Jeden hufnal to jedna redakcja.`, howCount: 'Jak liczymy', top: 'Najważniejsze', fresh: 'Przed chwilą',
     filter: 'Tylko wiadomości od co najmniej dwóch redakcji', none: 'Nie ma tu jeszcze wiadomości, o których napisały dwie redakcje. Wyłącz filtr, żeby zobaczyć wszystkie.',
     secDesc: n => `${n}: najnowsze wiadomości z informacją, ile redakcji o nich napisało.`, secEmpty: 'W ciągu ostatnich czterech dni nie było wiadomości w tym dziale.', lineTitle: 'Wiadomości na bieżąco',

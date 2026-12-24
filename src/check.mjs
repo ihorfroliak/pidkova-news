@@ -15,7 +15,7 @@ for (const f of files) {
   if (/^pl[\\/]/.test(f) && !f.includes('odrzucone') && /[а-яіїєґ]/iu.test(h.replace(/<a [^>]*hreflang="uk"[^>]*>/g, ''))) say('кирилиця в польському виданні');
   const ids = [...h.matchAll(/ id="([^"]+)"/g)].map(m => m[1]); if (new Set(ids).size !== ids.length) say('повторний id');
   if (/ on\w+="|javascript:/i.test(h)) say('небезпечна розмітка');
-  if (/undefined|\[object|NaN/.test(h.replace(/<script[\s\S]*?<\/script>/g, ''))) say('undefined/NaN у тексті');
+  if (/\$\{|undefined|\[object|NaN/.test(h.replace(/<script[\s\S]*?<\/script>/g, ''))) say('undefined/NaN у тексті');
   const root = f === '404.html' ? h.match(/href="([^"]*)assets\/icon\.svg"/)?.[1] ?? '' : '';
   if (f === '404.html' && !root.startsWith('/')) say('посилання мають починатися від кореня сайту');
   for (const m of h.matchAll(/ (?:href|src)="([^"]*)"/g)) {

@@ -1,8 +1,10 @@
 import { mkdir, writeFile, copyFile, rename, rm, readdir, readFile } from 'node:fs/promises';
-import { esc } from './text.mjs';
+import { esc, hash } from './text.mjs';
 import { shoe, sprite, mark } from './shoe.mjs';
 
 const ROOT = new URL('../', import.meta.url);
+// Browsers cache assets; a new version of a file gets a new address.
+const V = Object.fromEntries(await Promise.all(['site.css', 'site.js'].map(async f => [f, `${f}?v=${hash(await readFile(new URL('static/' + f, ROOT), 'utf8'))}`])));
 // Writes one language edition under its own folder and returns its public paths.
 async function edition({ L, site, sources, srcById, stories, journal, health, now }, root, more) {
   const out = new URL(L.dir, root), { t, url } = L, SECTIONS = L.sections, NAME = Object.fromEntries(SECTIONS), { reds } = t;
@@ -15,15 +17,24 @@ async function edition({ L, site, sources, srcById, stories, journal, health, no
   const OTHER = Object.fromEntries(Object.entries(more[0].url).map(([k, v]) => [k, `${more[0].dir}${v}/`]));
   const multi = s => s.groups.length > 1;
   const path = s => `${url.story}/${s.id}/`;
-  const time = d => `<time datetime="${new Date(d).toISOString()}">${KEY.format(d) === KEY.format(now) ? HM.format(d) : `${DM.format(d)}, ${HM.format(d)}`}</time>`;
+  const dayOf = d => KEY.format(d) === KEY.format(now) ? '' : KEY.format(d) === KEY.format(now - 864e5) ? t.yesterday + ', ' : DM.format(d) + ', ';
+  const time = d => `<time datetime="${new Date(d).toISOString()}">${dayOf(d)}${HM.format(d)}</time>`;
+  const nails = n => `<svg class="nails" aria-hidden="true"><use href="#n${Math.min(n, 7)}"/></svg>`;
   const link = (s, r) => multi(s)
     ? `<a href="${r}${path(s)}">${T(s.title)}</a>`
     : `<a href="${esc(s.items[0].link)}" rel="noopener external">${T(s.title)}</a>`;
   const meta = s => multi(s)
-    ? `<p class="meta"><svg class="mini" aria-hidden="true"><use href="#n${Math.min(s.groups.length, 7)}"/></svg><b>${reds(s.groups.length)}</b> ${time(s.last)}${s.conflicts.length ? '<span class="diff">${t.differ}</span>' : ''}</p>`
-    : `<p class="meta"><svg class="mini" aria-hidden="true"><use href="#n1"/></svg>${esc(srcById[s.items[0].src].name)}<span class="ext" aria-hidden="true">↗</span> ${time(s.last)}</p>`;
+    ? `<p class="meta">${nails(s.groups.length)}<b>${reds(s.groups.length)}</b> ${time(s.last)}${s.conflicts.length ? `<span class="diff">${t.differ}</span>` : ''}</p>`
+    : `<p class="meta">${nails(1)}${esc(srcById[s.items[0].src].name)}<span class="ext" aria-hidden="true">↗</span> ${time(s.last)}</p>`;
   const card = (s, r, { h = 'h3', cls = '', sum = false } = {}) =>
     `<article class="card ${cls}${multi(s) ? '' : ' solo'}"><${h}>${link(s, r)}</${h}>${sum && s.lead ? `<p class="sum">${T(s.lead)}</p>` : ''}${meta(s)}</article>`;
+
+  // What each newsroom says now: its latest figure, equal figures together.
+  const figures = c => {
+    const last = new Map(c.values.map(v => [srcById[v.src].name, v.v])), by = new Map();
+    for (const [name, v] of last) by.set(v, [...(by.get(v) ?? []), name]);
+    return [...by].sort((a, b) => a[0] - b[0]);
+  };
 
   const page = ({ path: p, title, desc = L.description, body, cur = '', ld = '', noindex = false, alt = null }) => {
     // The host serves 404.html at any depth, so its links start from the site root.
@@ -45,7 +56,7 @@ ${noindex ? '<meta name="robots" content="noindex">\n' : ''}${canon ? `<link rel
 <link rel="alternate" type="application/rss+xml" title="${esc(site.name)}" href="${r}rss.xml">
 <link rel="preload" href="${g}assets/${L.font}" as="font" type="font/woff2" crossorigin>
 <script src="${g}assets/theme.js"></script>
-<link rel="stylesheet" href="${g}assets/site.css"><script src="${g}assets/site.js" defer></script>
+<link rel="stylesheet" href="${g}assets/${V['site.css']}"><script src="${g}assets/${V['site.js']}" defer></script>
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n` : ''}</head>
 <body>
 <a class="skip" href="#main">${t.skip}</a>
@@ -67,7 +78,8 @@ ${sprite()}
   const by = Object.fromEntries(SECTIONS.map(([k]) => [k, stories.filter(s => s.section === k)]));
   const hero = stories[0], used = new Set([hero.id]);
   const take = (list, n) => { const a = []; for (const s of list) if (a.length < n && !used.has(s.id)) { a.push(s); used.add(s.id); } return a; };
-  const top = take(stories.filter(multi), 8);
+  const next = take(stories.filter(multi), 3), top = take(stories.filter(multi), 6);
+  const split = stories.flatMap(s => s.conflicts.map(c => ({ s, unit: c.unit, f: figures(c) })).filter(x => x.f.length > 1 && x.f.length < 5).slice(0, 1)).slice(0, 3);
   const fresh = [...stories].sort((a, b) => b.last - a.last).filter(s => !used.has(s.id)).slice(0, 7);
   const wide = L.wide, heroShoe = shoe(hero.groups, L);
   await page({
@@ -75,10 +87,12 @@ ${sprite()}
     ld: { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, inLanguage: L.code, description: L.description, ...(site.url && { url: site.url.replace(/\/$/, '') + '/' + L.dir }) },
     body: r => `<h1 class="vh">${t.h1}</h1>
 <section class="hero"><div class="wrap"><div class="hero-t"><p class="kick"><a href="${r}${hero.section}/">${NAME[hero.section]}</a></p><h2>${link(hero, r)}</h2>${hero.lead ? `<p class="sum">${T(hero.lead)}</p>` : ''}<p class="meta">${time(hero.last)}${hero.origin ? ` · ${t.origin}: ${esc(hero.origin)}` : ''}${hero.conflicts.length ? ' · ' + t.heroDiffer : ''}</p></div>
-<figure class="hero-s">${heroShoe}<figcaption>${t.heroCap(hero.groups.length)} <a href="${r}${url.how}/">${t.howCount}</a></figcaption></figure></div></section>
-<div class="wrap split"><section aria-labelledby="t1"><h2 class="sec" id="t1">${t.top}</h2><div class="tops">${top.map((s, i) => card(s, r, { sum: i < 4, cls: i < 2 ? 'big' : '' })).join('')}</div></section>
+<figure class="hero-s">${heroShoe}<figcaption>${t.heroCap(hero.groups.length)} <a href="${r}${url.how}/">${t.howCount}</a></figcaption></figure></div>
+<div class="wrap next">${next.map(s => card(s, r)).join('')}</div></section>
+<div class="wrap split"><section aria-labelledby="t1"><h2 class="sec" id="t1">${t.top}</h2><div class="tops">${top.map((s, i) => card(s, r, { sum: i < 2, cls: i < 2 ? 'big' : '' })).join('')}</div></section>
 <aside aria-labelledby="t2"><h2 class="sec" id="t2"><a href="${r}${url.line}/">${t.fresh}</a></h2><ol class="line">${fresh.map(s => `<li>${time(s.last)}<div>${link(s, r)}<span>${multi(s) ? reds(s.groups.length) : esc(srcById[s.items[0].src].name) + ' ↗'}</span></div></li>`).join('')}</ol></aside></div>
-<div class="wrap secs">${SECTIONS.map(([k, n]) => { const w = wide.includes(k), a = take(by[k], w ? 8 : 5); return a.length < 3 ? '' : `<section class="${w ? 'wide' : ''}" aria-labelledby="s-${k}"><h2 class="sec" id="s-${k}"><a href="${r}${k}/">${n}</a></h2><div class="grid">${a.map((s, i) => card(s, r, { sum: i === 0, cls: i === 0 ? 'big' : '' })).join('')}</div></section>`; }).join('')}</div>`,
+${split.length ? `<section class="figs" aria-labelledby="t3"><div class="wrap"><div class="grid"><div class="figs-h"><h2 class="sec" id="t3">${t.figures}</h2><p class="figs-n">${t.numsNote}</p></div>${split.map(({ s, unit, f }) => `<article><p class="unit">${esc(unit)}</p><ul>${f.map(([v, names]) => `<li><b>${v}</b><span>${names.slice(0, 2).map(esc).join(', ')}${names.length > 2 ? ` +${names.length - 2}` : ''}</span></li>`).join('')}</ul><h3>${link(s, r)}</h3></article>`).join('')}</div></div></section>` : ''}
+<div class="wrap secs">${SECTIONS.map(([k, n]) => { const w = wide.includes(k), a = take(by[k], w ? 7 : 5); return a.length < 3 ? '' : `<section class="${w ? 'wide' : ''}" aria-labelledby="s-${k}"><h2 class="sec" id="s-${k}"><a href="${r}${k}/">${n}</a></h2><div class="grid">${card(a[0], r, { sum: true, cls: 'big' })}<div class="list">${a.slice(1).map(s => card(s, r)).join('')}</div></div></section>`; }).join('')}</div>`,
   });
 
   const filter = `<label class="filter"><input type="checkbox" id="only2"> ${t.filter}</label><p class="none" hidden>${t.none}</p>`;
