@@ -10,15 +10,15 @@ jobs:
     timeout-minutes: 10
     environment: { name: github-pages, url: "${{ steps.deploy.outputs.page_url }}" }
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with: { node-version: 22, cache: npm }
       - id: pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
       - run: npm ci
       - run: npm test
       # The archive of the last four days lives in the Actions cache.
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with: { path: data, key: "news-${{ github.run_id }}", restore-keys: news- }
       - run: npm run update
         env:
@@ -26,7 +26,7 @@ jobs:
           PIDKOVA_AI: ${{ vars.PIDKOVA_AI }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       - run: npm run check
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with: { path: dist }
       - id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

@@ -20,7 +20,7 @@ async function grab(src, L) {
     try {
       const r = await fetch(src.feed, { signal: AbortSignal.timeout(15e3), headers: { 'user-agent': 'Mozilla/5.0 (compatible; PidkovaNews/1.0; RSS reader)', accept: '*/*' } });
       if (!r.ok) throw new Error('HTTP ' + r.status);
-      const items = parseFeed(decodeXml(new Uint8Array(await r.arrayBuffer()), r.headers.get('content-type') ?? ''));
+      const items = parseFeed(decodeXml(new Uint8Array(await r.arrayBuffer()), r.headers.get('content-type') ?? '')).sort((x, y) => (y.date ?? 0) - (x.date ?? 0)).slice(0, 200); // one huge feed must not crowd out the rest
       if (!items.length) throw new Error(L.why.empty);
       return { src, items, ms: Date.now() - t0 };
     } catch (e) { if (a) return { src, items: [], error: e.name === 'TimeoutError' ? L.why.timeout : e.message }; }
