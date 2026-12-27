@@ -1,0 +1,779 @@
+[
+ {
+  "id": "rosiia-vidnovyla-udary-pislia-peremyria",
+  "section": "ukraina",
+  "day": "2026-12-26",
+  "weight": 10,
+  "at": 1798374600000,
+  "place": {
+   "lon": 30.52,
+   "lat": 50.45,
+   "uk": "Київ",
+   "pl": "Kijów"
+  },
+  "basis": [
+   {
+    "key": "wiki",
+    "url": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_26"
+   },
+   {
+    "key": "ec",
+    "url": "https://ec.europa.eu/commission/presscorner/detail/en/statement_26_2925"
+   }
+  ],
+  "sources": [
+   {
+    "name": "ABC News",
+    "url": "https://abcnews.com/International/russian-strikes-kill-2-injure-20-ukraine-after/story?id=139184448"
+   }
+  ],
+  "uk": {
+   "title": "Росія відновила удари по Україні після різдвяного перемир’я: п’ятеро загиблих",
+   "lead": "Під обстрілом опинилися Київ, Слов’янськ і Запоріжжя. Поранено понад 20 людей.",
+   "body": [
+    "Атаки почалися після того, як завершилося різдвяне припинення вогню, досягнуте за посередництва США. Воно тривало з 24 до 26 грудня.",
+    "Це мала бути перша з трьох святкових пауз. Наступні, за оголошеним графіком, припадають на 31 грудня – 2 січня та 6–8 січня. Лідери ЄС, Франції, Німеччини, Італії, Польщі та Великої Британії раніше закликали не переривати тишу до 8 січня й контролювати її дотримання."
+   ]
+  },
+  "pl": {
+   "title": "Rosja wznowiła ataki na Ukrainę po świątecznym rozejmie. Zginęło pięć osób",
+   "lead": "Celem były Kijów, Słowiańsk i Zaporoże. Rannych jest ponad 20 osób.",
+   "body": [
+    "Ataki nastąpiły po wygaśnięciu bożonarodzeniowego zawieszenia broni, w którym pośredniczyły Stany Zjednoczone. Obowiązywało ono od 24 do 26 grudnia.",
+    "Miała to być pierwsza z trzech świątecznych przerw w walkach. Kolejne zapowiedziano na 31 grudnia – 2 stycznia oraz 6–8 stycznia. Przywódcy UE, Francji, Niemiec, Włoch, Polski i Wielkiej Brytanii apelowali wcześniej, by nie przerywać rozejmu do 8 stycznia i kontrolować jego przestrzeganie."
+   ]
+  },
+  "by": "claude"
+ },
+ {
+  "id": "izrail-udar-beirut-khezbolla",
+  "section": "konflikty",
+  "day": "2026-12-26",
+  "weight": 9,
+  "at": 1798374540000,
+  "place": {
+   "lon": 35.5,
+   "lat": 33.87,
+   "uk": "Бейрут",
+   "pl": "Bejrut"
+  },
+  "basis": [
+   {
+    "key": "wiki",
+    "url": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_26"
+   }
+  ],
+  "sources": [
+   {
+    "name": "Reuters",
+    "url": "https://www.reuters.com/world/middle-east/israeli-military-says-it-struck-senior-hezbollah-member-2026-12-26/"
+   },
+   {
+    "name": "The Times of Israel",
+    "url": "https://www.timesofisrael.com/idf-strikes-hezbollahs-latest-military-chief-in-lebanon-believes-he-was-likely-killed/"
+   },
+   {
+    "name": "Al Jazeera",
+    "url": "https://www.aljazeera.com/news/2026/12/27/beirut-airport-to-suspend-flights-as-hezbollah-stages-longest-sit-in-yet"
+   }
+  ],
+  "uk": {
+   "title": "Ізраїль убив начальника штабу «Хезболли», у Бейруті скасовують рейси",
+   "lead": "Авіаудар завдали просто на південь від ліванської столиці. Прихильники угруповання перекрили дороги біля аеропорту.",
+   "body": [
+    "Унаслідок атаки загинув Мохаммад Алі Шарф, якого називають начальником штабу «Хезболли».",
+    "У відповідь прихильники руху влаштували найтривалішу досі сидячу акцію та завалили дороги уламками з південних передмість Бейрута. Міжнародний аеропорт імені Рафіка Харірі скасував понад 30 рейсів."
+   ]
+  },
+  "pl": {
+   "title": "Izrael zabił szefa sztabu Hezbollahu, w Bejrucie odwoływane są loty",
+   "lead": "Nalot przeprowadzono tuż na południe od stolicy Libanu. Zwolennicy ugrupowania zablokowali drogi w pobliżu lotniska.",
+   "body": [
+    "W ataku zginął Mohammad Ali Sharf, opisywany jako szef sztabu Hezbollahu.",
+    "W odpowiedzi zwolennicy ruchu zorganizowali najdłuższy dotąd protest okupacyjny i zatarasowali drogi gruzem z południowych przedmieść Bejrutu. Międzynarodowe lotnisko im. Rafika Haririego odwołało ponad 30 lotów."
+   ]
+  },
+  "by": "claude"
+ },
+ {
+  "id": "ebola-dr-konho-7000",
+  "section": "svit",
+  "day": "2026-12-26",
+  "weight": 8,
+  "at": 1798374480000,
+  "place": {
+   "lon": 15.31,
+   "lat": -4.32,
+   "uk": "ДР Конго",
+   "pl": "DR Konga"
+  },
+  "basis": [
+   {
+    "key": "wiki",
+    "url": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_26"
+   }
+  ],
+  "sources": [
+   {
+    "name": "Al Jazeera",
+    "url": "https://www.aljazeera.com/news/2026/12/26/ebola-death-toll-surpasses-7000-in-dr-congo"
+   }
+  ],
+  "uk": {
+   "title": "Епідемія Еболи в ДР Конго забрала понад 7 тисяч життів",
+   "lead": "Міністерство охорони здоров’я підтвердило 7021 смерть серед 13 946 хворих.",
+   "body": [
+    "Виходить, що помер приблизно кожен другий із тих, у кого хворобу підтвердили.",
+    "Дані оприлюднило Міністерство охорони здоров’я Демократичної Республіки Конго. Вони охоплюють лише підтверджені випадки."
+   ]
+  },
+  "pl": {
+   "title": "Epidemia eboli w DR Konga pochłonęła ponad 7 tysięcy ofiar",
+   "lead": "Ministerstwo zdrowia potwierdziło 7021 zgonów wśród 13 946 chorych.",
+   "body": [
+    "Oznacza to, że zmarła mniej więcej co druga osoba z potwierdzonym zakażeniem.",
+    "Dane podało ministerstwo zdrowia Demokratycznej Republiki Konga. Obejmują one tylko przypadki potwierdzone."
+   ]
+  },
+  "by": "claude"
+ },
+ {
+  "id": "finliandiia-raketa-ievrokomisiia",
+  "section": "yevropa",
+  "day": "2026-12-25",
+  "weight": 8,
+  "at": 1798374420000,
+  "place": {
+   "lon": 24.94,
+   "lat": 60.17,
+   "uk": "Фінляндія",
+   "pl": "Finlandia"
+  },
+  "basis": [
+   {
+    "key": "ec",
+    "url": "https://ec.europa.eu/commission/presscorner/detail/en/statement_26_2927"
+   }
+  ],
+  "sources": [],
+  "uk": {
+   "title": "Над Фінляндією пролетіла ракета з вибухівкою. Єврокомісія вважає її російською",
+   "lead": "Урсула фон дер Ляєн назвала інцидент черговим порушенням європейського повітряного простору.",
+   "body": [
+    "За словами президентки Єврокомісії, ракета несла вибухівку й «дуже ймовірно» була російською. Вона назвала такі дії безрозсудними та неприйнятними й подякувала фінській владі за швидку реакцію.",
+    "Комісія обіцяє посилити східний кордон ЄС і захист неба через ініціативи Eastern Flank Watch та European Air Shield. На початку нового року вона представить Європейську стратегію безпеки."
+   ]
+  },
+  "pl": {
+   "title": "Nad Finlandią przeleciała rakieta z ładunkiem wybuchowym. KE uważa ją za rosyjską",
+   "lead": "Ursula von der Leyen nazwała incydent kolejnym naruszeniem europejskiej przestrzeni powietrznej.",
+   "body": [
+    "Według przewodniczącej Komisji Europejskiej rakieta przenosiła materiały wybuchowe i „bardzo prawdopodobnie” pochodziła z Rosji. Określiła takie działania jako lekkomyślne i niedopuszczalne, a fińskim władzom podziękowała za szybką reakcję.",
+    "Komisja zapowiada wzmocnienie wschodniej flanki UE i ochronę nieba w ramach inicjatyw Eastern Flank Watch i European Air Shield. Na początku nowego roku przedstawi Europejską strategię bezpieczeństwa."
+   ]
+  },
+  "by": "claude"
+ },
+ {
+  "id": "serbiia-vybory-prezydenta",
+  "section": "yevropa",
+  "day": "2026-12-27",
+  "weight": 8,
+  "at": 1798374360000,
+  "place": {
+   "lon": 20.46,
+   "lat": 44.81,
+   "uk": "Белград",
+   "pl": "Belgrad"
+  },
+  "basis": [
+   {
+    "key": "wiki",
+    "url": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_27"
+   }
+  ],
+  "sources": [
+   {
+    "name": "AFP / RTÉ",
+    "url": "https://www.rte.ie/news/2026/1227/1604089-serba-presidential-vote/"
+   }
+  ],
+  "uk": {
+   "title": "Серби обирають президента: у бюлетені троє кандидатів",
+   "lead": "Кандидат Студентського списку Радомир Саїчич змагається з Івицею Дачичем і Боголюбом Каричем.",
+   "body": [
+    "Дачич очолює Соціалістичну партію Сербії, Карич – рух «Сила Сербії».",
+    "Голосування відбувається в неділю, 27 грудня. Результатів на момент підготовки новини ще не було."
+   ]
+  },
+  "pl": {
+   "title": "Serbowie wybierają prezydenta. Na karcie trzech kandydatów",
+   "lead": "Kandydat Listy Studenckiej Radomir Saičić rywalizuje z Ivicą Dačiciem i Bogoljubem Kariciem.",
+   "body": [
+    "Dačić kieruje Socjalistyczną Partią Serbii, a Karić ruchem Siła Serbii.",
+    "Głosowanie odbywa się w niedzielę, 27 grudnia. W chwili przygotowania tej wiadomości wyników jeszcze nie było."
+   ]
+  },
+  "by": "claude"
+ },
+ {
+  "id": "niheriia-tysniava-rozdacha-yizhi",
+  "section": "svit",
+  "day": "2026-12-26",
+  "weight": 7,
+  "at": 1798374300000,
+  "place": {
+   "lon": 9.84,
+   "lat": 10.31,
+   "uk": "Баучі, Нігерія",
+   "pl": "Bauchi, Nigeria"
+  },
+  "basis": [
+   {
+    "key": "wiki",
+    "url": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_26"
+   },
+   {
+    "key": "wiki",
+    "url": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_25"
+   }
+  ],
+  "sources": [
+   {
+    "name": "AP",
+    "url": "https://apnews.com/article/nigeria-second-stampede-christmas-687c1dbfe11a9c975ba1b5fa7f575d1b"
+   },
+   {
+    "name": "Reuters",
+    "url": "https://www.reuters.com/world/africa/crowd-crush-kills-19-nigeria-after-false-report-christmas-food-handout-2026-12-25/"
+   }
+  ],
+  "uk": {
+   "title": "Дві тисняви за два дні в Нігерії: загинуло щонайменше 40 людей",
+   "lead": "Обидві трагедії пов’язані з роздачею їжі на Різдво.",
+   "body": [
+    "У штаті Баучі під час роздачі харчів загинула щонайменше 21 людина, є поранені.",
+    "Днем раніше в місті Калабар на південному сході країни в натовпі загинуло 19 людей, ще 12 постраждали. Там люди зібралися через неправдиву звістку про роздачу рису."
+   ]
+  },
+  "pl": {
+   "title": "Dwa razy w ciągu dwóch dni tłum stratował ludzi w Nigerii. Nie żyje co najmniej 40 osób",
+   "lead": "Obie tragedie wiążą się z rozdawaniem żywności na Boże Narodzenie.",
+   "body": [
+    "W stanie Bauchi podczas rozdawania jedzenia zginęło co najmniej 21 osób, są ranni.",
+    "Dzień wcześniej w Calabarze na południowym wschodzie kraju w ścisku zginęło 19 osób, a 12 zostało rannych. Ludzie zebrali się tam po fałszywej informacji o rozdawaniu ryżu."
+   ]
+  },
+  "by": "claude"
+ },
+ {
+  "id": "yemen-er-riiad-taiz",
+  "section": "konflikty",
+  "day": "2026-12-26",
+  "weight": 7,
+  "at": 1798374240000,
+  "place": {
+   "lon": 44.02,
+   "lat": 13.58,
+   "uk": "Таїз, Ємен",
+   "pl": "Taiz, Jemen"
+  },
+  "basis": [
+   {
+    "key": "wiki",
+    "url": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_26"
+   },
+   {
+    "key": "wiki",
+    "url": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_24"
+   }
+  ],
+  "sources": [
+   {
+    "name": "Reuters",
+    "url": "https://www.reuters.com/world/middle-east/two-women-killed-by-shrapnel-intercepted-houthi-missile-riyadh-region-saudi-2026-12-26/"
+   },
+   {
+    "name": "The Guardian",
+    "url": "https://www.theguardian.com/world/2026/dec/26/houthi-drone-strike-reportedly-kills-seven-at-school-in-yemeni-city-of-taiz"
+   }
+  ],
+  "uk": {
+   "title": "Дрон хуситів ударив по школі в Таїзі, уламки ракети вбили двох жінок у Ер-Ріяді",
+   "lead": "У єменському місті загинуло семеро людей, ще 60 поранено.",
+   "body": [
+    "Того ж дня в столиці Саудівської Аравії впали уламки збитої ракети хуситів. Загинули громадянки Єгипту та Сирії, 24 людини поранено.",
+    "Таїз лишається в облозі. 24 грудня хусити намагалися взяти місто штурмом, захопивши найвищу точку поблизу нього."
+   ]
+  },
+  "pl": {
+   "title": "Dron Huti uderzył w szkołę w Taizie, odłamki rakiety zabiły dwie kobiety w Rijadzie",
+   "lead": "W jemeńskim mieście zginęło siedem osób, a 60 zostało rannych.",
+   "body": [
+    "Tego samego dnia na stolicę Arabii Saudyjskiej spadły odłamki zestrzelonej rakiety Huti. Zginęły obywatelki Egiptu i Syrii, 24 osoby zostały ranne.",
+    "Taiz pozostaje w oblężeniu. 24 grudnia Huti próbowali zdobyć miasto szturmem po zajęciu najwyższego punktu w jego pobliżu."
+   ]
+  },
+  "by": "claude"
+ },
+ {
+  "id": "el-ninio-parahvai-ekvador",
+  "section": "svit",
+  "day": "2026-12-26",
+  "weight": 6,
+  "at": 1798374180000,
+  "place": {
+   "lon": -57.58,
+   "lat": -25.28,
+   "uk": "Асунсьйон",
+   "pl": "Asunción"
+  },
+  "basis": [
+   {
+    "key": "wiki",
+    "url": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_26"
+   },
+   {
+    "key": "wiki",
+    "url": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_25"
+   }
+  ],
+  "sources": [
+   {
+    "name": "AFP",
+    "url": "https://www.afp.com/en/paraguay-evacuates-town-7500-amid-floods-linked-el-nino"
+   },
+   {
+    "name": "Reuters",
+    "url": "https://www.reuters.com/business/environment/ecuador-landslides-triggered-by-heavy-rains-kill-17-2026-12-26/"
+   }
+  ],
+  "uk": {
+   "title": "Ель-Ніньйо затоплює Південну Америку: у Парагваї евакуюють ціле місто",
+   "lead": "Усім 7500 жителям Альберді радять виїхати, доки річка не перекрила єдину дорогу.",
+   "body": [
+    "Евакуація добровільна. Рівень річки Парагвай в Асунсьйоні сягнув рекордних 9,02 метра. За даними військових, від 8 грудня негода забрала в країні щонайменше 28 життів.",
+    "В Еквадорі зсуви після сильних дощів убили щонайменше 17 людей в Атакамесі та Есмеральдасі. Опади в обох країнах пов’язують з Ель-Ніньйо."
+   ]
+  },
+  "pl": {
+   "title": "El Niño zalewa Amerykę Południową. W Paragwaju ewakuują całe miasto",
+   "lead": "Wszystkich 7500 mieszkańców Alberdi wezwano do wyjazdu, zanim rzeka odetnie jedyną drogę.",
+   "body": [
+    "Ewakuacja jest dobrowolna. Poziom rzeki Paragwaj w Asunción osiągnął rekordowe 9,02 metra. Według wojska od 8 grudnia żywioł zabił w kraju co najmniej 28 osób.",
+    "W Ekwadorze osuwiska po ulewnych deszczach zabiły co najmniej 17 osób w Atacames i Esmeraldas. Opady w obu krajach wiąże się z El Niño."
+   ]
+  },
+  "by": "claude"
+ },
+ {
+  "id": "banhladesh-khasina-povernennia",
+  "section": "svit",
+  "day": "2026-12-27",
+  "weight": 6,
+  "at": 1798374120000,
+  "place": {
+   "lon": 90.41,
+   "lat": 23.81,
+   "uk": "Дакка",
+   "pl": "Dhaka"
+  },
+  "basis": [
+   {
+    "key": "wiki",
+    "url": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_27"
+   },
+   {
+    "key": "wiki",
+    "url": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_26"
+   }
+  ],
+  "sources": [
+   {
+    "name": "AFP",
+    "url": "https://www.afp.com/en/hasina-will-be-arrested-immediately-if-she-returns-bangladesh-chief-prosecutor"
+   },
+   {
+    "name": "Al Jazeera",
+    "url": "https://www.aljazeera.com/news/2026/12/26/thousands-protest-in-bangladesh-as-ousted-pm-hasina-plans-monday-return"
+   }
+  ],
+  "uk": {
+   "title": "Бангладеш обіцяє заарештувати Шейх Хасіну, якщо вона повернеться",
+   "lead": "Колишня прем’єрка, яку заочно засудили до страти, планує приїхати з Індії.",
+   "body": [
+    "Про арешт заявив головний прокурор країни Амінул Іслам. Вирок за злочини проти людяності Хасіна отримала 2025 року.",
+    "Близько 15 тисяч прихильників її партії «Авамі Ліг» вийшли на мітинги й перекрили траси на півдні країни. Біля прикордонного переходу Бенаполь розгорнули силовиків."
+   ]
+  },
+  "pl": {
+   "title": "Bangladesz zapowiada aresztowanie Sheikh Hasiny, jeśli wróci do kraju",
+   "lead": "Była premier, skazana zaocznie na śmierć, planuje przyjazd z Indii.",
+   "body": [
+    "O aresztowaniu mówił główny prokurator kraju Aminul Islam. Wyrok za zbrodnie przeciwko ludzkości Hasina usłyszała w 2025 roku.",
+    "Około 15 tysięcy zwolenników jej partii, Ligi Awami, wyszło na wiece i zablokowało drogi na południu kraju. W pobliżu przejścia granicznego Benapole rozmieszczono siły bezpieczeństwa."
+   ]
+  },
+  "by": "claude"
+ },
+ {
+  "id": "chad-boko-kharam",
+  "section": "konflikty",
+  "day": "2026-12-24",
+  "weight": 6,
+  "at": 1798374060000,
+  "place": {
+   "lon": 14.1,
+   "lat": 13.1,
+   "uk": "Озеро Чад",
+   "pl": "Jezioro Czad"
+  },
+  "basis": [
+   {
+    "key": "wiki",
+    "url": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_24"
+   }
+  ],
+  "sources": [
+   {
+    "name": "AFP / The Guardian",
+    "url": "https://www.theguardian.com/world/2026/dec/26/boko-haram-attack-chad-military"
+   }
+  ],
+  "uk": {
+   "title": "«Боко Харам» убила щонайменше 56 військових у Чаді",
+   "lead": "Ще 145 солдатів поранено в бою біля озера Чад.",
+   "body": [
+    "Військові Чаду стверджують, що втрати нападників більші: понад 200 убитих і 79 поранених. Ці дані подає лише одна сторона."
+   ]
+  },
+  "pl": {
+   "title": "Boko Haram zabiło co najmniej 56 żołnierzy w Czadzie",
+   "lead": "Kolejnych 145 wojskowych zostało rannych w walkach w rejonie jeziora Czad.",
+   "body": [
+    "Armia Czadu twierdzi, że straty napastników są większe: ponad 200 zabitych i 79 rannych. Dane te podaje tylko jedna strona."
+   ]
+  },
+  "by": "claude"
+ },
+ {
+  "id": "pakystan-al-dzhazira",
+  "section": "svit",
+  "day": "2026-12-26",
+  "weight": 5,
+  "at": 1798374000000,
+  "place": {
+   "lon": 73.05,
+   "lat": 33.68,
+   "uk": "Ісламабад",
+   "pl": "Islamabad"
+  },
+  "basis": [
+   {
+    "key": "wiki",
+    "url": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_26"
+   }
+  ],
+  "sources": [
+   {
+    "name": "The Guardian",
+    "url": "https://www.theguardian.com/world/2026/dec/26/pakistan-shuts-al-jazeeras-islamabad-bureau-after-taking-issue-with-separatist-attack-coverage"
+   },
+   {
+    "name": "The New York Times",
+    "url": "https://www.nytimes.com/2026/12/26/world/asia/pakistan-al-jazeera-islamabad-bureau-closed.html"
+   }
+  ],
+  "uk": {
+   "title": "Пакистан закрив бюро «Аль-Джазіри» в Ісламабаді",
+   "lead": "За два дні до цього уряд заборонив телеканалу працювати в країні.",
+   "body": [
+    "Приводом стала суперечка про те, як канал висвітлював напад бойовиків на гірничий проєкт у провінції Белуджистан. Офіс зачинили співробітники силових структур."
+   ]
+  },
+  "pl": {
+   "title": "Pakistan zamknął biuro Al-Dżaziry w Islamabadzie",
+   "lead": "Dwa dni wcześniej rząd zakazał stacji działalności w kraju.",
+   "body": [
+    "Powodem był spór o to, jak stacja relacjonowała atak bojowników na projekt górniczy w prowincji Beludżystan. Biuro zamknęli funkcjonariusze sił bezpieczeństwa."
+   ]
+  },
+  "by": "claude"
+ },
+ {
+  "id": "ies-38-milyardiv-vidnovlennia",
+  "section": "ekonomika",
+  "day": "2026-12-23",
+  "weight": 7,
+  "at": 1798373940000,
+  "place": {
+   "lon": 4.35,
+   "lat": 50.85,
+   "uk": "Брюссель",
+   "pl": "Bruksela"
+  },
+  "basis": [
+   {
+    "key": "ec",
+    "url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2920"
+   }
+  ],
+  "sources": [],
+  "uk": {
+   "title": "ЄС виплатив шістьом країнам понад 38 млрд євро на відновлення, найбільше – Польщі",
+   "lead": "Це завершальні виплати з фонду, який створили після пандемії.",
+   "body": [
+    "Польща отримала 12,7 млрд євро, Греція – 11,32 млрд, Угорщина – 9,08 млрд, Хорватія – 2,18 млрд, Болгарія – 1,76 млрд, Нідерланди – 1,7 млрд.",
+    "Частину грошей Польщі, Угорщини, Хорватії та Болгарії Комісія притримала: на її попередню думку, вони не повністю виконали окремі умови. У випадку Польщі йдеться про модернізацію портів. Варшава, Будапешт і Загреб мають два місяці, щоб подати свої пояснення."
+   ]
+  },
+  "pl": {
+   "title": "UE wypłaciła sześciu krajom ponad 38 mld euro na odbudowę, najwięcej Polsce",
+   "lead": "To końcowe wypłaty z funduszu utworzonego po pandemii.",
+   "body": [
+    "Polska otrzymała 12,7 mld euro, Grecja 11,32 mld, Węgry 9,08 mld, Chorwacja 2,18 mld, Bułgaria 1,76 mld, a Holandia 1,7 mld.",
+    "Część pieniędzy dla Polski, Węgier, Chorwacji i Bułgarii Komisja wstrzymała, bo według jej wstępnej oceny nie wszystkie warunki zostały w pełni spełnione. W przypadku Polski chodzi o modernizację portów. Warszawa, Budapeszt i Zagrzeb mają dwa miesiące na przedstawienie wyjaśnień."
+   ]
+  },
+  "by": "claude"
+ },
+ {
+  "id": "liviia-aeroport-trypoli",
+  "section": "ekonomika",
+  "day": "2026-12-24",
+  "weight": 5,
+  "at": 1798373880000,
+  "place": {
+   "lon": 13.19,
+   "lat": 32.89,
+   "uk": "Триполі",
+   "pl": "Trypolis"
+  },
+  "basis": [
+   {
+    "key": "wiki",
+    "url": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_24"
+   }
+  ],
+  "sources": [
+   {
+    "name": "DW",
+    "url": "https://www.dw.com/en/libya-reopens-tripoli-airport-after-12-year-closure-due-to-conflict/a-80293705"
+   }
+  ],
+  "uk": {
+   "title": "Лівія знову відкрила міжнародний аеропорт Триполі після 12 років простою",
+   "lead": "Його сильно пошкодили бої під час громадянської війни.",
+   "body": [
+    "Летовище знову приймає комерційні рейси. Прем’єр-міністр Абдул Хамід Дбейба також оголосив про будівництво другого термінала."
+   ]
+  },
+  "pl": {
+   "title": "Libia po 12 latach ponownie otworzyła międzynarodowe lotnisko w Trypolisie",
+   "lead": "Port poważnie ucierpiał w walkach podczas wojny domowej.",
+   "body": [
+    "Lotnisko znów obsługuje rejsy komercyjne. Premier Abdul Hamid Dbeibeh zapowiedział też budowę drugiego terminala."
+   ]
+  },
+  "by": "claude"
+ },
+ {
+  "id": "niderlandy-okuliary-meta",
+  "section": "tekhnolohii",
+  "day": "2026-12-24",
+  "weight": 7,
+  "at": 1798373820000,
+  "place": {
+   "lon": 4.9,
+   "lat": 52.37,
+   "uk": "Амстердам",
+   "pl": "Amsterdam"
+  },
+  "basis": [
+   {
+    "key": "wiki",
+    "url": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_24"
+   }
+  ],
+  "sources": [
+   {
+    "name": "CNN",
+    "url": "https://edition.cnn.com/2026/12/24/europe/dutch-court-meta-smart-glasses-intl"
+   }
+  ],
+  "uk": {
+   "title": "Суд в Амстердамі заборонив продавати «розумні» окуляри Meta в Нідерландах",
+   "lead": "Причина – побоювання щодо приватності.",
+   "body": [
+    "Окружний суд також заборонив компанії навчати моделі штучного інтелекту на записах, де є жителі Нідерландів."
+   ]
+  },
+  "pl": {
+   "title": "Sąd w Amsterdamie zakazał sprzedaży inteligentnych okularów Meta w Holandii",
+   "lead": "Powodem są obawy o prywatność.",
+   "body": [
+    "Sąd rejonowy zabronił też firmie trenowania modeli sztucznej inteligencji na nagraniach mieszkańców Holandii."
+   ]
+  },
+  "by": "claude"
+ },
+ {
+  "id": "koreia-mytnytsia-zlam",
+  "section": "tekhnolohii",
+  "day": "2026-12-25",
+  "weight": 6,
+  "at": 1798373760000,
+  "place": {
+   "lon": 126.98,
+   "lat": 37.57,
+   "uk": "Південна Корея",
+   "pl": "Korea Południowa"
+  },
+  "basis": [
+   {
+    "key": "wiki",
+    "url": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_25"
+   },
+   {
+    "key": "wiki",
+    "url": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_24"
+   }
+  ],
+  "sources": [
+   {
+    "name": "Reuters",
+    "url": "https://www.reuters.com/world/south-korea-customs-agency-says-suspected-ai-hack-exposed-data-about-860000-2026-12-25/"
+   },
+   {
+    "name": "CNA",
+    "url": "https://www.channelnewsasia.com/singapore/nhg-cybersecurity-incident-personal-data-synpaxe-6735791"
+   }
+  ],
+  "uk": {
+   "title": "Дані 860 тисяч мандрівників могли викрасти з митниці Південної Кореї",
+   "lead": "Відомство підозрює, що хакерам допомагав штучний інтелект.",
+   "body": [
+    "Зламали онлайн-систему митних декларацій. Йдеться про персональні дані приблизно 860 тисяч людей.",
+    "Про інший витік повідомили в Сінгапурі: сторонні отримали доступ до даних 1,1 мільйона клієнтів медичної мережі NHG Health, зокрема до номерів посвідчень особи. Про зв’язок між цими випадками не повідомляли."
+   ]
+  },
+  "pl": {
+   "title": "Dane 860 tysięcy podróżnych mogły wyciec z urzędu celnego Korei Południowej",
+   "lead": "Urząd podejrzewa, że hakerzy korzystali ze sztucznej inteligencji.",
+   "body": [
+    "Zaatakowano internetowy system zgłoszeń celnych. Chodzi o dane osobowe około 860 tysięcy osób.",
+    "Inny wyciek zgłoszono w Singapurze: nieuprawnione osoby uzyskały dostęp do danych 1,1 miliona klientów sieci medycznej NHG Health, w tym do numerów dokumentów tożsamości. Nie informowano o związku między tymi zdarzeniami."
+   ]
+  },
+  "by": "claude"
+ },
+ {
+  "id": "habbl-zoria-atmosfera-planety",
+  "section": "nauka",
+  "day": "2026-12-24",
+  "weight": 6,
+  "at": 1798373700000,
+  "place": null,
+  "basis": [
+   {
+    "key": "nasa",
+    "url": "https://science.nasa.gov/missions/hubble/nasas-hubble-telescope-spots-host-star-stripping-planets-atmosphere/"
+   }
+  ],
+  "sources": [],
+  "uk": {
+   "title": "«Габбл» побачив, як зоря магнітним полем стягує атмосферу з планети",
+   "lead": "Такого явища астрономи ще не спостерігали.",
+   "body": [
+    "Планета DS Tucanae A b завбільшки з Нептун робить оберт навколо молодої, схожої на Сонце зорі за вісім днів. Відстань між ними – менш як 13 мільйонів кілометрів. До самої зорі від Землі близько 140 світлових років.",
+    "Газ, який втрачає планета, рухається вздовж ліній магнітного поля до полюсів зорі. Дослідження під керівництвом Леонардо дос Сантоса вийшло в журналі Nature Astronomy. Воно допоможе зрозуміти, як магнітні поля зір впливають на планети в перші етапи їхнього життя."
+   ]
+  },
+  "pl": {
+   "title": "Hubble zobaczył, jak gwiazda polem magnetycznym ściąga atmosferę z planety",
+   "lead": "Takiego zjawiska astronomowie jeszcze nie obserwowali.",
+   "body": [
+    "Planeta DS Tucanae A b, wielkości Neptuna, okrąża młodą, podobną do Słońca gwiazdę w osiem dni. Dzieli je mniej niż 13 milionów kilometrów. Sama gwiazda leży około 140 lat świetlnych od Ziemi.",
+    "Gaz tracony przez planetę płynie wzdłuż linii pola magnetycznego ku biegunom gwiazdy. Badanie zespołu, którym kierował Leonardo dos Santos, ukazało się w „Nature Astronomy”. Pomoże ono zrozumieć, jak pola magnetyczne gwiazd wpływają na planety we wczesnym okresie ich istnienia."
+   ]
+  },
+  "by": "claude"
+ },
+ {
+  "id": "nasa-moonfall-drony",
+  "section": "nauka",
+  "day": "2026-12-23",
+  "weight": 5,
+  "at": 1798373640000,
+  "place": {
+   "lon": -118.17,
+   "lat": 34.2,
+   "uk": "Пасадена, США",
+   "pl": "Pasadena, USA"
+  },
+  "basis": [
+   {
+    "key": "nasa",
+    "url": "https://www.nasa.gov/missions/moonfall/nasas-moonfall-lunar-drones-taking-shape-at-jpl/"
+   }
+  ],
+  "sources": [],
+  "uk": {
+   "title": "NASA готує три дрони для розвідки Місяця: старт планують на 2028 рік",
+   "lead": "Апарати вагою 250 кілограмів стрибатимуть над поверхнею на ракетних двигунах.",
+   "body": [
+    "Місія MoonFall дослідить район південного полюса, куди не дістануться астронавти й ровери. За один місячний день, тобто близько 14 земних діб, кожен дрон зробить до чотирьох стрибків і подолає приблизно п’ять кілометрів.",
+    "Зараз команда Лабораторії реактивного руху NASA випробовує програмне забезпечення на звичайному комерційному дроні. Перший місячний апарат має бути готовий до випробувань приблизно за рік."
+   ]
+  },
+  "pl": {
+   "title": "NASA szykuje trzy drony do zwiadu na Księżycu. Start planowany jest na 2028 rok",
+   "lead": "Ważące 250 kilogramów maszyny będą skakać nad powierzchnią dzięki silnikom rakietowym.",
+   "body": [
+    "Misja MoonFall zbada okolice bieguna południowego, do których nie dotrą astronauci ani łaziki. W ciągu jednego dnia księżycowego, czyli około 14 ziemskich dób, każdy dron wykona do czterech skoków i pokona około pięciu kilometrów.",
+    "Zespół Laboratorium Napędu Odrzutowego NASA testuje teraz oprogramowanie na zwykłym dronie komercyjnym. Pierwsza maszyna księżycowa ma być gotowa do testów mniej więcej za rok."
+   ]
+  },
+  "by": "claude"
+ },
+ {
+  "id": "nova-zelandiia-pozhezhi-krajstcherch",
+  "section": "svit",
+  "day": "2026-12-25",
+  "weight": 4,
+  "at": 1798373580000,
+  "place": {
+   "lon": 172.64,
+   "lat": -43.53,
+   "uk": "Крайстчерч",
+   "pl": "Christchurch"
+  },
+  "basis": [
+   {
+    "key": "wiki",
+    "url": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_25"
+   }
+  ],
+  "sources": [
+   {
+    "name": "1News",
+    "url": "https://www.1news.co.nz/2026/12/25/homes-destroyed-as-blaze-continues-to-burn-in-canterbury/"
+   }
+  ],
+  "uk": {
+   "title": "У новозеландському Крайстчерчі надзвичайний стан через лісову пожежу",
+   "lead": "Вогонь знищив будинки й охопив 2300 гектарів.",
+   "body": [
+    "Режим діє також у сусідньому окрузі Селвін. Полум’я загрожує містечку Вест-Мелтон."
+   ]
+  },
+  "pl": {
+   "title": "Stan wyjątkowy w nowozelandzkim Christchurch z powodu pożaru buszu",
+   "lead": "Ogień zniszczył domy i objął 2300 hektarów.",
+   "body": [
+    "Stan wyjątkowy obowiązuje też w sąsiednim dystrykcie Selwyn. Płomienie zagrażają miejscowości West Melton."
+   ]
+  },
+  "by": "claude"
+ }
+]

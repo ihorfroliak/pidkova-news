@@ -28,6 +28,7 @@ export function parseFeed(xml) {
     out.push({
       title: plain(tag(x, 'title')), link, date: Number.isNaN(date) ? null : date,
       desc: plain(tag(x, 'description') ?? tag(x, 'summary') ?? ''),
+      full: plain(tag(x, 'content:encoded') ?? ''),
       cats: [...x.matchAll(/<category(?:\s[^>]*)?>([\s\S]*?)<\/category>/gi)].map(c => plain(c[1])).slice(0, 8),
     });
   }

@@ -7,16 +7,19 @@
     "node": ">=22"
   },
   "scripts": {
-    "update": "node src/update.mjs",
-    "build": "node src/update.mjs --offline",
-    "watch": "node src/update.mjs --watch",
+    "build": "node src/build.mjs",
+    "candidates": "node src/write.mjs --list",
+    "write": "node src/write.mjs",
     "serve": "node src/serve.mjs",
     "test": "node --test",
     "check": "node src/check.mjs"
   },
   "dependencies": {
     "@fontsource-variable/golos-text": "^5.3.1",
-    "@fontsource/fira-sans-condensed": "^5.3.1"
+    "@fontsource/fira-sans-condensed": "^5.3.1",
+    "d3-geo": "^3.1.2",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
   },
   "optionalDependencies": {
     "@anthropic-ai/sdk": "^1.25.0"

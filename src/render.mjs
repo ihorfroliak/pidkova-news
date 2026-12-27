@@ -1,58 +1,39 @@
 import { mkdir, writeFile, copyFile, rename, rm, readdir, readFile } from 'node:fs/promises';
 import { esc, hash } from './text.mjs';
-import { shoe, sprite, mark } from './shoe.mjs';
+import { mark } from './shoe.mjs';
+import { world, globe } from './map.mjs';
 
-const ROOT = new URL('../', import.meta.url);
-// Browsers cache assets; a new version of a file gets a new address.
+const ROOT = new URL('../', import.meta.url), BYSA = 'https://creativecommons.org/licenses/by-sa/4.0/';
 const V = Object.fromEntries(await Promise.all(['site.css', 'site.js'].map(async f => [f, `${f}?v=${hash(await readFile(new URL('static/' + f, ROOT), 'utf8'))}`])));
-// Writes one language edition under its own folder and returns its public paths.
-async function edition({ L, site, sources, srcById, stories, journal, health, now }, root, more) {
-  const out = new URL(L.dir, root), { t, url } = L, SECTIONS = L.sections, NAME = Object.fromEntries(SECTIONS), { reds } = t;
+
+async function edition({ L, O, site, sources, stories }, root) {
+  const { t, url } = L, out = new URL(L.dir, root), base = site.url ? site.url.replace(/\/?$/, '/') : '';
   const f = o => new Intl.DateTimeFormat(L.locale, { timeZone: L.tz, ...o });
-  const HM = f({ hour: '2-digit', minute: '2-digit' }), DM = f({ day: 'numeric', month: 'long' }), FULL = f({ weekday: 'long', day: 'numeric', month: 'long' }), KEY = f({ year: 'numeric', month: 'numeric', day: 'numeric' });
-  // Keep one-letter prepositions with the next word.
-  const T = s => esc(s).replace(L.nbsp, '$1\u00a0').replace(/ –/g, '\u00a0–');
+  const DM = f({ day: 'numeric', month: 'long' }), DMY = f({ day: 'numeric', month: 'long', year: 'numeric' }), HM = f({ hour: '2-digit', minute: '2-digit' }), FULL = f({ weekday: 'long', day: 'numeric', month: 'long' });
+  const T = s => esc(s).replace(L.nbsp, '$1\u00a0').replace(/ –/g, '\u00a0–').replace(/(\d) (?=\d{3}|млн|млрд|mln|mld|%)/g, '$1\u00a0');
+  const newest = stories[0].at, day = s => Date.parse(s.day + 'T12:00Z');
+  const path = (s, l = L) => `${l.url.story}/${s.id}/`, x = s => s[L.code];
   const write = async (p, s) => { const u = new URL(p, out); await mkdir(new URL('.', u), { recursive: true }); await writeFile(u, s); };
-  // The same service page in the other language, relative to the site root.
-  const OTHER = Object.fromEntries(Object.entries(more[0].url).map(([k, v]) => [k, `${more[0].dir}${v}/`]));
-  const multi = s => s.groups.length > 1;
-  const path = s => `${url.story}/${s.id}/`;
-  const dayOf = d => KEY.format(d) === KEY.format(now) ? '' : KEY.format(d) === KEY.format(now - 864e5) ? t.yesterday + ', ' : DM.format(d) + ', ';
-  const time = d => `<time datetime="${new Date(d).toISOString()}">${dayOf(d)}${HM.format(d)}</time>`;
-  const nails = n => `<svg class="nails" aria-hidden="true"><use href="#n${Math.min(n, 7)}"/></svg>`;
-  const link = (s, r) => multi(s)
-    ? `<a href="${r}${path(s)}">${T(s.title)}</a>`
-    : `<a href="${esc(s.items[0].link)}" rel="noopener external">${T(s.title)}</a>`;
-  const meta = s => multi(s)
-    ? `<p class="meta">${nails(s.groups.length)}<b>${reds(s.groups.length)}</b> ${time(s.last)}${s.conflicts.length ? `<span class="diff">${t.differ}</span>` : ''}</p>`
-    : `<p class="meta">${nails(1)}${esc(srcById[s.items[0].src].name)}<span class="ext" aria-hidden="true">↗</span> ${time(s.last)}</p>`;
-  const card = (s, r, { h = 'h3', cls = '', sum = false } = {}) =>
-    `<article class="card ${cls}${multi(s) ? '' : ' solo'}"><${h}>${link(s, r)}</${h}>${sum && s.lead ? `<p class="sum">${T(s.lead)}</p>` : ''}${meta(s)}</article>`;
+  const live = Object.keys(L.sections).filter(k => stories.some(s => s.section === k));
+  const names = s => s.sources.length ? s.sources.map(o => o.name) : s.basis.map(b => sources[b.key].name);
+  const meta = s => `<p class="meta">${s.place ? `<b>${esc(s.place[L.code])}</b>` : ''}<time datetime="${s.day}">${DM.format(day(s))}</time><span>${names(s).length > 1 ? t.srcs : t.src}: ${names(s).slice(0, 2).map(esc).join(', ')}${names(s).length > 2 ? '…' : ''}</span></p>`;
+  const card = (s, r, h = 'h3', lead = true, cls = '') => `<article class="card s-${s.section} ${cls}" data-id="${s.id}"><${h}><a href="${r}${path(s)}">${T(x(s).title)}</a></${h}>${lead ? `<p class="sum">${T(x(s).lead)}</p>` : ''}${meta(s)}</article>`;
 
-  // What each newsroom says now: its latest figure, equal figures together.
-  const figures = c => {
-    const last = new Map(c.values.map(v => [srcById[v.src].name, v.v])), by = new Map();
-    for (const [name, v] of last) by.set(v, [...(by.get(v) ?? []), name]);
-    return [...by].sort((a, b) => a[0] - b[0]);
-  };
-
-  const page = ({ path: p, title, desc = L.description, body, cur = '', ld = '', noindex = false, alt = null }) => {
-    // The host serves 404.html at any depth, so its links start from the site root.
-    const r = p === '404.html' ? (site.url ? new URL(site.url).pathname.replace(/\/?$/, '/') : '/') : '../'.repeat(p.split('/').length - 1);
-    // Shared assets sit above the language folder.
-    const g = p === '404.html' ? r : r + (L.dir ? '../' : ''), host = site.url ? site.url.replace(/\/$/, '') + '/' : '';
-    const canon = host ? host + L.dir + p.replace(/index\.html$/, '') : '';
+  // alt: the same page in the other language, from the site root.
+  const page = ({ path: p, alt, title, desc = L.description, body, cur = '', ld, noindex = false, article }) => {
+    const is404 = p === '404.html', r = is404 ? (base ? new URL(base).pathname : '/') : '../'.repeat(p.split('/').length - 1), g = is404 ? r : r + (L.dir ? '../' : '');
+    const canon = base + L.dir + p.replace(/index\.html$/, '');
     return write(p, `<!doctype html>
-<html lang="${L.code}" data-built="${now}">
+<html lang="${L.code}" data-newest="${newest}" data-stale="${site.staleHours}">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>
-<meta name="description" content="${esc(desc.slice(0, 200))}">
+<meta name="description" content="${esc(desc)}">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-${noindex ? '<meta name="robots" content="noindex">\n' : ''}${canon ? `<link rel="canonical" href="${esc(canon)}">\n${alt !== null ? `<link rel="alternate" hreflang="${L.code}" href="${esc(canon)}"><link rel="alternate" hreflang="${L.other.lang}" href="${esc(host + alt)}">\n` : ''}<meta property="og:url" content="${esc(canon)}">\n` : ''}<meta property="og:site_name" content="${esc(site.name)}"><meta property="og:locale" content="${L.locale.replace('-', '_')}"><meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc.slice(0, 200))}">${host ? `<meta property="og:image" content="${esc(host)}assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">` : ''}
+${noindex ? '<meta name="robots" content="noindex">\n' : ''}${base && !is404 ? `<link rel="canonical" href="${esc(canon)}"><link rel="alternate" hreflang="${L.code}" href="${esc(canon)}"><link rel="alternate" hreflang="${O.code}" href="${esc(base + alt)}"><meta property="og:url" content="${esc(canon)}">\n` : ''}<meta property="og:site_name" content="${esc(site.name)}"><meta property="og:locale" content="${L.locale.replace('-', '_')}"><meta property="og:type" content="${article ? 'article' : 'website'}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">${base ? `<meta property="og:image" content="${esc(base)}assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">` : ''}
 <meta name="theme-color" content="#1b2a78">
-<link rel="icon" href="${g}assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="${g}assets/icon-180.png"><link rel="manifest" href="${r}manifest.webmanifest">
+<link rel="icon" href="${g}assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="${g}assets/icon-180.png"><link rel="manifest" href="${r}manifest.webmanifest"><link rel="license" href="${BYSA}">
 <link rel="alternate" type="application/rss+xml" title="${esc(site.name)}" href="${r}rss.xml">
 <link rel="preload" href="${g}assets/${L.font}" as="font" type="font/woff2" crossorigin>
 <script src="${g}assets/theme.js"></script>
@@ -60,101 +41,73 @@ ${noindex ? '<meta name="robots" content="noindex">\n' : ''}${canon ? `<link rel
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n` : ''}</head>
 <body>
 <a class="skip" href="#main">${t.skip}</a>
-${sprite()}
-<header class="top">
-<div class="wrap bar"><a class="brand" href="${r || './'}" aria-label="${esc(site.name)}, ${t.home}">${mark()}<span>Pidkova<i> News</i></span></a>
-<p class="day">${FULL.format(now)}<span> · ${t.updated(HM.format(now))}</span></p>
-<div class="tools"><a href="${alt !== null ? g + alt : r + L.other.href}" lang="${L.other.lang}" hreflang="${L.other.lang}" aria-label="${L.other.label}">${L.other.short}</a><a href="${r}${url.search}/">${t.search}</a><button type="button" id="theme" aria-label="${t.theme}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2a8 8 0 1 0 0 16z" fill="currentColor"/><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div></div>
-<nav class="wrap nav" aria-label="${t.sections}"><a href="${r}${url.line}/"${cur === url.line ? ' aria-current="page"' : ''}>${t.line}</a>${SECTIONS.map(([k, n]) => `<a href="${r}${k}/"${cur === k ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>
-</header>
+<header class="top"><div class="wrap bar"><a class="brand" href="${r || './'}" aria-label="${esc(site.name)}, ${t.home}">${mark()}<span>Pidkova<i> News</i></span></a>
+<nav class="nav" aria-label="${t.nav}">${live.map(k => `<a href="${r}${L.slug(k)}/"${cur === k ? ' aria-current="page"' : ''}>${L.sections[k]}</a>`).join('')}</nav>
+<div class="tools"><a href="${r}${url.search}/">${t.search}</a><a href="${is404 ? g + O.dir : g + alt}" lang="${O.code}" hreflang="${O.code}" aria-label="${L.other.label}">${L.other.short}</a><button type="button" id="theme" aria-label="${t.theme}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2a8 8 0 1 0 0 16z" fill="currentColor"/><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div></div></header>
 <p class="stale" id="stale" role="status" hidden></p>
 <main id="main">${body(r)}</main>
 <footer class="foot"><div class="wrap"><div><a class="brand" href="${r || './'}">${mark()}<span>Pidkova<i> News</i></span></a><p>${t.foot}</p></div>
-<nav aria-label="${t.about}"><a href="${r}${url.how}/">${t.how}</a><a href="${r}${url.sources}/">${t.sources}</a><a href="${r}${url.refused}/">${t.refused}</a><a href="${r}rss.xml">RSS</a></nav></div></footer>
+<nav aria-label="${t.about}">${['all', 'sources', 'rules', 'legal', 'privacy'].map(k => `<a href="${r}${url[k]}/">${t[k]}</a>`).join('')}<a href="${site.repo}/issues/new" rel="noopener external">${t.contact}</a><a href="${r}rss.xml">RSS</a></nav></div></footer>
 </body></html>`);
   };
+  const service = (k, body, o = {}) => page({ path: `${url[k]}/index.html`, alt: `${O.dir}${O.url[k]}/`, title: `${t[k]} – ${site.name}`, body: r => `<div class="wrap prose"><h1>${t[k]}</h1>${body(r)}</div>`, ...o });
 
-  // Home
-  const by = Object.fromEntries(SECTIONS.map(([k]) => [k, stories.filter(s => s.section === k)]));
-  const hero = stories[0], used = new Set([hero.id]);
-  const take = (list, n) => { const a = []; for (const s of list) if (a.length < n && !used.has(s.id)) { a.push(s); used.add(s.id); } return a; };
-  const next = take(stories.filter(multi), 3), top = take(stories.filter(multi), 6);
-  const split = stories.flatMap(s => s.conflicts.map(c => ({ s, unit: c.unit, f: figures(c) })).filter(x => x.f.length > 1 && x.f.length < 5).slice(0, 1)).slice(0, 3);
-  const fresh = [...stories].sort((a, b) => b.last - a.last).filter(s => !used.has(s.id)).slice(0, 7);
-  const wide = L.wide, heroShoe = shoe(hero.groups, L);
-  await page({
-    path: 'index.html', title: t.title, alt: more[0].dir,
-    ld: { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, inLanguage: L.code, description: L.description, ...(site.url && { url: site.url.replace(/\/$/, '') + '/' + L.dir }) },
+  // A story loses one point of weight every twelve hours.
+  const score = s => s.weight + s.at / 432e5;
+  // Home: the heaviest recent stories lead, everything else follows by section.
+  const recent = stories.filter(s => newest - s.at < site.homeDays * 864e5).sort((a, b) => score(b) - score(a));
+  const hero = recent[0], next = recent.slice(1, 5), rest = recent.slice(5, 45);
+  await page({ path: 'index.html', alt: O.dir, title: t.title,
+    ld: { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, inLanguage: L.code, description: L.description, ...(base && { url: base + L.dir }) },
     body: r => `<h1 class="vh">${t.h1}</h1>
-<section class="hero"><div class="wrap"><div class="hero-t"><p class="kick"><a href="${r}${hero.section}/">${NAME[hero.section]}</a></p><h2>${link(hero, r)}</h2>${hero.lead ? `<p class="sum">${T(hero.lead)}</p>` : ''}<p class="meta">${time(hero.last)}${hero.origin ? ` · ${t.origin}: ${esc(hero.origin)}` : ''}${hero.conflicts.length ? ' · ' + t.heroDiffer : ''}</p></div>
-<figure class="hero-s">${heroShoe}<figcaption>${t.heroCap(hero.groups.length)} <a href="${r}${url.how}/">${t.howCount}</a></figcaption></figure></div>
-<div class="wrap next">${next.map(s => card(s, r)).join('')}</div></section>
-<div class="wrap split"><section aria-labelledby="t1"><h2 class="sec" id="t1">${t.top}</h2><div class="tops">${top.map((s, i) => card(s, r, { sum: i < 2, cls: i < 2 ? 'big' : '' })).join('')}</div></section>
-<aside aria-labelledby="t2"><h2 class="sec" id="t2"><a href="${r}${url.line}/">${t.fresh}</a></h2><ol class="line">${fresh.map(s => `<li>${time(s.last)}<div>${link(s, r)}<span>${multi(s) ? reds(s.groups.length) : esc(srcById[s.items[0].src].name) + ' ↗'}</span></div></li>`).join('')}</ol></aside></div>
-${split.length ? `<section class="figs" aria-labelledby="t3"><div class="wrap"><div class="grid"><div class="figs-h"><h2 class="sec" id="t3">${t.figures}</h2><p class="figs-n">${t.numsNote}</p></div>${split.map(({ s, unit, f }) => `<article><p class="unit">${esc(unit)}</p><ul>${f.map(([v, names]) => `<li><b>${v}</b><span>${names.slice(0, 2).map(esc).join(', ')}${names.length > 2 ? ` +${names.length - 2}` : ''}</span></li>`).join('')}</ul><h3>${link(s, r)}</h3></article>`).join('')}</div></div></section>` : ''}
-<div class="wrap secs">${SECTIONS.map(([k, n]) => { const w = wide.includes(k), a = take(by[k], w ? 7 : 5); return a.length < 3 ? '' : `<section class="${w ? 'wide' : ''}" aria-labelledby="s-${k}"><h2 class="sec" id="s-${k}"><a href="${r}${k}/">${n}</a></h2><div class="grid">${card(a[0], r, { sum: true, cls: 'big' })}<div class="list">${a.slice(1).map(s => card(s, r)).join('')}</div></div></section>`; }).join('')}</div>`,
-  });
+<section class="hero"><div class="map">${world(recent.slice(0, 40), L, s => r + path(s))}</div><div class="wrap"><article data-id="${hero.id}"><p class="kick"><a href="${r}${L.slug(hero.section)}/">${L.sections[hero.section]}</a></p><h2><a href="${r}${path(hero)}">${T(x(hero).title)}</a></h2><p class="sum">${T(x(hero).lead)}</p>${meta(hero)}</article></div><p class="wrap hint">${FULL.format(newest)} · ${t.mapNote}</p></section>
+<section class="wrap lead4" aria-labelledby="m"><h2 class="vh" id="m">${t.main}</h2>${next.map(s => card(s, r)).join('')}</section>
+<div class="wrap secs">${live.map(k => { const a = rest.filter(s => s.section === k).slice(0, 5); return a.length ? `<section aria-labelledby="s-${k}"><h2 class="sec s-${k}" id="s-${k}"><a href="${r}${L.slug(k)}/">${L.sections[k]}</a></h2><div class="n${Math.min(a.length, 3)}">${a.map(s => card(s, r)).join('')}</div></section>` : ''; }).join('')}</div>` });
 
-  const filter = `<label class="filter"><input type="checkbox" id="only2"> ${t.filter}</label><p class="none" hidden>${t.none}</p>`;
-  for (const [k, n] of SECTIONS) {
-    const list = by[k].slice(0, 90);
-    await page({ path: `${k}/index.html`, title: `${n} – ${site.name}`, desc: t.secDesc(n), cur: k,
-      body: r => `<div class="wrap"><div class="ph"><h1>${n}</h1>${filter}</div><div class="feed">${list.map((s, i) => card(s, r, { h: 'h2', sum: true, cls: i < 2 ? 'big' : '' })).join('') || `<p>${t.secEmpty}</p>`}</div></div>` });
-  }
-  const chrono = [...stories].sort((a, b) => b.last - a.last).slice(0, 200); let day = '';
-  await page({ path: url.line + '/index.html', title: `${t.lineTitle} – ${site.name}`, cur: url.line,
-    body: r => `<div class="wrap narrow"><div class="ph"><h1>${t.line}</h1>${filter}</div><ol class="line long">${chrono.map(s => { const d = DM.format(s.last), h = d !== day ? `<li class="dayh"><h2>${d}</h2></li>` : ''; day = d; return `${h}<li class="${multi(s) ? '' : 'solo'}"><time datetime="${new Date(s.last).toISOString()}">${HM.format(s.last)}</time><div>${link(s, r)}<span>${NAME[s.section]} · ${multi(s) ? reds(s.groups.length) : esc(srcById[s.items[0].src].name) + ' ↗'}</span></div></li>`; }).join('')}</ol></div>` });
+  for (const k of live) { const list = stories.filter(s => s.section === k).slice(0, 60), n = L.sections[k];
+    await page({ path: `${L.slug(k)}/index.html`, alt: `${O.dir}${O.slug(k)}/`, title: `${n} – ${site.name}`, desc: t.secDesc(n), cur: k, body: r => `<div class="wrap"><h1 class="ph s-${k}">${n}</h1><div class="feed">${list.map(s => card(s, r, 'h2')).join('')}</div></div>` }); }
+  let d0 = '';
+  await page({ path: url.all + '/index.html', alt: `${O.dir}${O.url.all}/`, title: `${t.all} – ${site.name}`, body: r => `<div class="wrap narrow"><h1 class="ph">${t.all}</h1><ol class="line">${stories.slice(0, 400).map(s => { const d = DMY.format(s.at), h = d === d0 ? '' : `<li class="dayh"><h2>${d}</h2></li>`; d0 = d; return `${h}<li><time datetime="${new Date(s.at).toISOString()}">${HM.format(s.at)}</time><div><a href="${r}${path(s)}">${T(x(s).title)}</a><span>${L.sections[s.section]} · ${names(s).slice(0, 2).map(esc).join(', ')}</span></div></li>`; }).join('')}</ol></div>` });
 
-  // Stories reported by two or more newsrooms
-  const live = stories.filter(multi);
-  for (const s of live) {
-    const rel = by[s.section].filter(x => x.id !== s.id).slice(0, 4), n = s.groups.length;
-    const status = t.status(n);
-    await page({ path: path(s) + 'index.html', title: `${s.title} – ${site.name}`, desc: s.lead || s.title, cur: s.section,
-      ld: { '@context': 'https://schema.org', '@type': 'ItemList', name: s.title, itemListElement: s.items.map((i, x) => ({ '@type': 'ListItem', position: x + 1, name: i.title, url: i.link })) },
-      body: r => `<article class="story"><header class="hero"><div class="wrap"><div class="hero-t"><p class="kick"><a href="${r}${s.section}/">${NAME[s.section]}</a></p><h1>${T(s.title)}</h1>${s.lead ? `<p class="sum">${T(s.lead)}</p>` : ''}<p class="meta">${s.ai ? t.byAi : `${t.byTitle}: ${esc(srcById[s.titleSrc].name)}${s.leadSrc && s.leadSrc !== s.titleSrc ? `, ${t.byLead}: ${esc(srcById[s.leadSrc].name)}` : ''}`} · ${time(s.last)}</p></div><figure class="hero-s">${shoe(s.groups, L)}</figure></div></header>
-<div class="wrap split"><section aria-labelledby="who"><h2 class="sec" id="who">${t.who}</h2><ol class="who">${s.items.map((i, x) => `<li>${time(i.date)}<div><b>${esc(srcById[i.src].name)}</b>${x === 0 ? `<em>${t.first}</em>` : ''}<a href="${esc(i.link)}" rel="noopener external">${T(i.title)}</a>${i.edits?.length ? `<p class="was">${t.was} ${T(i.edits.at(-1).from)}</p>` : ''}</div></li>`).join('')}</ol></section>
-<aside aria-labelledby="chk"><h2 class="sec" id="chk">${t.check}</h2><p>${status}</p>${s.origin ? `<p class="note"><b>${t.common}: ${esc(s.origin)}.</b> ${t.commonNote}</p>` : ''}${s.conflicts.map(c => `<div class="note"><b>${t.nums(c.unit)}</b><ul>${c.values.map(v => `<li>${time(v.date)} ${esc(srcById[v.src].name)}: ${v.v}</li>`).join('')}</ul>${t.numsNote}</div>`).join('')}<p>${t.noProof} <a href="${r}${url.how}/">${t.how}</a></p></aside></div>
-${rel.length ? `<section class="wrap rel" aria-labelledby="rel"><h2 class="sec" id="rel"><a href="${r}${s.section}/">${t.more(NAME[s.section])}</a></h2><div class="grid">${rel.map(x => card(x, r)).join('')}</div></section>` : ''}</article>` });
-    const ids = new Set(stories.map(x => x.id));
-    for (const a of s.aliases) if (!ids.has(a)) await write(`${url.story}/${a}/index.html`, `<!doctype html><html lang="${L.code}"><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=../${s.id}/"><title>${t.merged}</title><p><a href="../${s.id}/">${t.mergedGo}</a></p></html>`);
+  for (const s of stories) {
+    const same = stories.filter(o => o.id !== s.id), rel = [...same.filter(o => o.section === s.section), ...same.filter(o => o.section !== s.section)].slice(0, 3), place = s.place?.[L.code];
+    await page({ path: path(s) + 'index.html', alt: O.dir + path(s, O), title: `${x(s).title} – ${site.name}`, desc: x(s).lead, cur: s.section, article: true,
+      ld: { '@context': 'https://schema.org', '@type': 'NewsArticle', headline: x(s).title, description: x(s).lead, inLanguage: L.code, datePublished: new Date(s.at).toISOString(), dateModified: new Date(s.edited ?? s.at).toISOString(), license: BYSA, isAccessibleForFree: true, author: { '@type': 'Organization', name: site.name }, publisher: { '@type': 'Organization', name: site.name }, ...(base && { mainEntityOfPage: base + L.dir + path(s), image: base + 'assets/og.png' }), isBasedOn: s.basis.map(b => b.url), citation: s.sources.map(o => o.url) },
+      body: r => `<article class="story s-${s.section}"><header class="hero"><div class="wrap${place ? '' : ' solo'}"><div><p class="kick"><a href="${r}${L.slug(s.section)}/">${L.sections[s.section]}</a></p><h1>${T(x(s).title)}</h1><p class="sum">${T(x(s).lead)}</p><p class="meta">${place ? `<b>${esc(place)}</b>` : ''}<span>${t.published} <time datetime="${new Date(s.at).toISOString()}">${DM.format(s.at)}, ${HM.format(s.at)}</time></span></p></div>${place ? globe(s.place, t.pin(place)) : ''}</div></header>
+<div class="wrap body"><div class="text">${x(s).body.map(p => `<p>${T(p)}</p>`).join('')}</div>
+<aside><section aria-labelledby="src"><h2 id="src">${names(s).length > 1 ? t.srcs : t.src}</h2><ul class="src">${(s.sources.length ? s.sources : s.basis.map(b => ({ name: sources[b.key].name, url: b.url }))).map(o => `<li><a href="${esc(o.url)}" rel="noopener external">${esc(o.name)}</a></li>`).join('')}</ul></section>
+<section aria-labelledby="made"><h2 id="made">${t.madeH}</h2><p>${t.made(`${r}${url.rules}/`)}</p><p>${t.basis}: ${s.basis.map(b => `<a href="${esc(b.url)}" rel="noopener external">${esc(sources[b.key].name)}</a> (<a href="${esc(sources[b.key].licenceUrl)}" rel="noopener external">${sources[b.key].licence}</a>)`).join(', ')}.</p><p>${t.licence} <a href="${BYSA}" rel="noopener external">CC BY-SA 4.0</a>.</p><p><a href="${site.repo}/issues/new?title=${encodeURIComponent(s.id)}" rel="noopener external">${t.report}</a></p></section></aside></div>
+${rel.length ? `<section class="wrap rel" aria-labelledby="rel"><h2 class="sec" id="rel">${t.latest}</h2><div class="n3">${rel.map(o => card(o, r, 'h3', false)).join('')}</div></section>` : ''}</article>` });
   }
 
-  await page({ path: url.search + '/index.html', alt: OTHER.search, title: `${t.search} – ${site.name}`, noindex: true, body: r => `<div class="wrap narrow"><div class="ph"><h1>${t.search}</h1></div><form class="search" role="search" action="./"><label for="q">${t.q}</label><input id="q" name="q" type="search" autocomplete="off" data-root="${r}"></form><p id="found" role="status">${t.qHint}</p><ol class="line long" id="results"></ol><noscript><p>${t.noJs(`${r}${url.line}/`)}</p></noscript></div>` });
+  const press = [...new Set(stories.flatMap(s => s.sources.flatMap(o => o.name.split(' / '))))].sort((a, b) => a.localeCompare(b));
+  await service('sources', () => `${t.sourcesBody}<div class="tbl" tabindex="0" role="region" aria-label="${t.sources}"><table><thead><tr>${t.cols.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${Object.entries(sources).map(([k, s]) => `<tr><th scope="row"><a href="${esc(s.home)}" rel="noopener external">${esc(s.name)}</a></th><td><a href="${esc(s.licenceUrl)}" rel="noopener external">${s.licence}</a></td><td>${stories.filter(o => o.basis.some(b => b.key === k)).length}</td></tr>`).join('')}</tbody></table></div>${t.sourcesAfter(press.map(esc).join(', '))}`);
+  await service('rules', () => t.rulesBody(site.repo));
+  const pub = [site.publisher.name, site.publisher.address, site.publisher.email].filter(Boolean).map(esc).join(', ');
+  await service('legal', r => t.legalBody({ repo: site.repo, publisher: pub && pub + '.', sources: `${r}${url.sources}/` }));
+  await service('privacy', () => t.privacyBody);
+  await service('search', r => `<form class="search" role="search" action="./"><label for="q">${t.q}</label><input id="q" name="q" type="search" autocomplete="off" data-root="${r}"></form><p id="found" role="status">${t.qHint}</p><ol class="line" id="results"></ol><noscript><p>${t.noJs(`${r}${url.all}/`)}</p></noscript>`, { noindex: true });
+  if (!L.dir) await page({ path: '404.html', title: `${t.lost} – ${site.name}`, noindex: true, body: r => `<div class="wrap prose"><h1>${t.lostH}</h1><p>${t.lostP(`${r}${url.search}/`, `${r}${url.all}/`)}</p><div lang="${O.code}"><h2>${O.t.lostH}</h2><p>${O.t.lostP(`${r}${O.dir}${O.url.search}/`, `${r}${O.dir}${O.url.all}/`)}</p></div></div>` });
 
-  const why = {}; for (const j of journal) (why[j.why] ??= []).push(j);
-  await page({ path: url.refused + '/index.html', alt: OTHER.refused, title: `${t.refused} – ${site.name}`, noindex: true, body: r => `<div class="wrap narrow prose"><div class="ph"><h1>${t.refused}</h1></div><p>${t.refusedIntro}</p>${Object.entries(why).sort((a, b) => b[1].length - a[1].length).map(([w, a]) => `<details><summary>${esc(w)} <span>${a.length}</span></summary><ul>${a.slice(-60).reverse().map(j => `<li><b>${esc(srcById[j.src]?.name ?? j.src)}</b> ${T(j.title || t.noTitle)}</li>`).join('')}</ul></details>`).join('')}</div>` });
-
-  const groups = [...new Set(sources.map(s => s.group))];
-  await page({ path: url.sources + '/index.html', alt: OTHER.sources, title: `${t.sources} – ${site.name}`, body: r => `<div class="wrap prose"><div class="ph"><h1>${t.sources}</h1></div><p>${t.srcIntro(sources.length, groups.length)}</p><div class="tbl" tabindex="0" role="region" aria-label="${t.srcTable}"><table><thead><tr>${t.srcCols.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${sources.map(s => { const h = health[s.id] ?? {}; return `<tr><th scope="row"><a href="${esc(s.home)}" rel="noopener external">${esc(s.name)}</a>${s.state ? ` <small>${t.state}</small>` : ''}</th><td>${esc(s.group)}</td><td>${h.error ? `<span class="bad">${t.down}: ${esc(h.error)}</span>` : `${t.works}, ${h.ok ? HM.format(h.ok) : '–'}`}</td><td class="num">${stories.reduce((n, x) => n + x.items.filter(i => i.src === s.id).length, 0)}</td></tr>`; }).join('')}</tbody></table></div></div>` });
-
-  await page({ path: url.how + '/index.html', alt: OTHER.how, title: `${t.how} – ${site.name}`, body: r => `<div class="wrap prose"><div class="ph"><h1>${t.how}</h1></div><div class="how"><div>
-${t.howBody(`${r}${url.refused}/`)}</div><figure>${shoe(['', '', ''], L)}<figcaption>${t.howCap}</figcaption></figure></div></div>` });
-
-  // The host serves one 404 page for both editions.
-  if (!L.dir) await page({ path: '404.html', title: `${t.lost} – ${site.name}`, noindex: true, body: r => `<div class="wrap narrow prose"><div class="ph"><h1>${t.lostH}</h1></div><p>${t.lostP(`${r}${url.search}/`, `${r}${url.line}/`)}</p>${more.map(o => `<div lang="${o.code}"><h2>${o.t.lostH}</h2><p>${o.t.lostP(`${r}${o.dir}${o.url.search}/`, `${r}${o.dir}${o.url.line}/`)}</p></div>`).join('')}</div>` });
-
-  await write('search.json', JSON.stringify(stories.map(s => [s.title, multi(s) ? path(s) : s.items[0].link, s.groups.length, s.last, multi(s) ? '' : srcById[s.items[0].src].name, multi(s) ? s.items.map(i => i.title).join(' ').slice(0, 500) : s.lead.slice(0, 160)])));
-  await write('manifest.webmanifest', JSON.stringify({ name: site.name, short_name: 'Pidkova', lang: L.code, start_url: './', display: 'standalone', background_color: '#f4f6fa', theme_color: '#1b2a78', icons: [{ src: (L.dir ? '../' : '') + 'assets/icon.svg', sizes: 'any', type: 'image/svg+xml' }, ...[192, 512].map(n => ({ src: (L.dir ? '../' : '') + `assets/icon-${n}.png`, sizes: `${n}x${n}`, type: 'image/png', purpose: 'any maskable' }))] }));
-  const base = site.url ? site.url.replace(/\/$/, '') + '/' + L.dir : '';
-  await write('rss.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>${esc(site.name)}</title><link>${esc(base || 'https://example.invalid/')}</link><description>${esc(L.description)}</description><language>${L.code}</language><lastBuildDate>${new Date(now).toUTCString()}</lastBuildDate>${stories.slice(0, 50).map(s => `<item><title>${esc(s.title)}</title><link>${esc(multi(s) && base ? base + path(s) : s.items[0].link)}</link><guid isPermaLink="false">pidkova-${s.id}</guid><pubDate>${new Date(s.last).toUTCString()}</pubDate><category>${esc(NAME[s.section])}</category><description>${esc(s.lead + ' ' + (multi(s) ? t.rssBy(s.groups.length) : t.rssFrom(srcById[s.items[0].src].name)))}</description></item>`).join('')}</channel></rss>`);
-  return ['', url.line + '/', ...SECTIONS.map(x => x[0] + '/'), url.sources + '/', url.how + '/', ...live.map(path)].map(p => L.dir + p);
+  await write('search.json', JSON.stringify(stories.map(s => [x(s).title, path(s), s.at, names(s).join(', '), [x(s).lead, ...x(s).body, s.place?.[L.code] ?? ''].join(' ')])));
+  const up = L.dir ? '../' : '';
+  await write('manifest.webmanifest', JSON.stringify({ name: site.name, short_name: 'Pidkova', lang: L.code, start_url: './', display: 'standalone', background_color: '#ffffff', theme_color: '#1b2a78', icons: [{ src: up + 'assets/icon.svg', sizes: 'any', type: 'image/svg+xml' }, ...[192, 512].map(n => ({ src: `${up}assets/icon-${n}.png`, sizes: `${n}x${n}`, type: 'image/png', purpose: 'any maskable' }))] }));
+  await write('rss.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>${esc(site.name)}</title><link>${esc(base ? base + L.dir : 'https://example.invalid/')}</link><description>${esc(L.description)}</description><language>${L.code}</language><copyright>CC BY-SA 4.0</copyright><lastBuildDate>${new Date(newest).toUTCString()}</lastBuildDate>${stories.slice(0, 50).map(s => `<item><title>${esc(x(s).title)}</title>${base ? `<link>${esc(base + L.dir + path(s))}</link>` : ''}<guid isPermaLink="false">pidkova-${s.id}</guid><pubDate>${new Date(s.at).toUTCString()}</pubDate><category>${esc(L.sections[s.section])}</category><description>${esc(`${x(s).lead} ${t.src}: ${names(s).join(', ')}.`)}</description></item>`).join('')}</channel></rss>`);
+  return ['', ...live.map(k => L.slug(k) + '/'), ...['all', 'sources', 'rules', 'legal', 'privacy'].map(k => url[k] + '/'), ...stories.map(s => path(s))].map(p => L.dir + p);
 }
 
-export async function build(site, editions) {
-  const out = new URL('dist.tmp/', ROOT), base = site.url ? site.url.replace(/\/$/, '') + '/' : '';
+export async function build(site, sources, stories, langs) {
+  const out = new URL('dist.tmp/', ROOT), base = site.url ? site.url.replace(/\/?$/, '/') : '';
   await rm(out, { recursive: true, force: true });
   await mkdir(new URL('assets/', out), { recursive: true });
-  const paths = (await Promise.all(editions.map(e => edition({ ...e, site }, out, editions.map(x => x.L).filter(x => x !== e.L))))).flat();
+  const paths = (await Promise.all(langs.map((L, i) => edition({ L, O: langs[1 - i], site, sources, stories }, out)))).flat();
   await writeFile(new URL('robots.txt', out), `User-agent: *\nAllow: /\n${base ? `Sitemap: ${base}sitemap.xml\n` : ''}`);
   if (base) await writeFile(new URL('sitemap.xml', out), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${paths.map(p => `<url><loc>${esc(base + p)}</loc></url>`).join('')}</urlset>`);
   await writeFile(new URL('.nojekyll', out), '');
-
   for (const n of await readdir(new URL('static/', ROOT))) await copyFile(new URL('static/' + n, ROOT), new URL('assets/' + n, out));
   const copy = (from, to) => copyFile(new URL('node_modules/' + from, ROOT), new URL('assets/' + to, out));
   for (const set of ['cyrillic', 'cyrillic-ext', 'latin', 'latin-ext']) await copy(`@fontsource-variable/golos-text/files/golos-text-${set}-wght-normal.woff2`, `golos-${set}.woff2`);
   for (const set of ['cyrillic', 'latin', 'latin-ext']) for (const w of [400, 600, 700]) await copy(`@fontsource/fira-sans-condensed/files/fira-sans-condensed-${set}-${w}-normal.woff2`, `fira-${set}-${w}.woff2`);
-
   // Swap whole directories so a failed build never leaves a half-written site.
   const dist = new URL('dist/', ROOT), old = new URL('dist.old/', ROOT);
   await rm(old, { recursive: true, force: true });

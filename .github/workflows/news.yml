@@ -1,31 +1,42 @@
 name: Update news
 on:
-  schedule: [{ cron: "7,37 * * * *" }]
+  schedule: [{ cron: "17 */3 * * *" }]
   workflow_dispatch:
-permissions: { contents: read, pages: write, id-token: write }
+  push: { branches: [main] }
+permissions: { contents: write, pages: write, id-token: write }
 concurrency: { group: news, cancel-in-progress: false }
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     environment: { name: github-pages, url: "${{ steps.deploy.outputs.page_url || steps.retry.outputs.page_url }}" }
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
     steps:
       - uses: actions/checkout@v7
+        with: { ref: main }
       - uses: actions/setup-node@v7
         with: { node-version: 22, cache: npm }
       - id: pages
         uses: actions/configure-pages@v6
       - run: npm ci
+      # New stories need a key and cost money; without it the site is only rebuilt.
+      - if: env.ANTHROPIC_API_KEY != '' && github.event_name != 'push'
+        continue-on-error: true
+        run: npm run write
       - run: npm test
-      # The archive of the last four days lives in the Actions cache.
-      - uses: actions/cache@v6
-        with: { path: data, key: "news-${{ github.run_id }}", restore-keys: news- }
-      - run: npm run update
-        env:
-          SITE_URL: ${{ vars.SITE_URL || steps.pages.outputs.base_url }}
-          PIDKOVA_AI: ${{ vars.PIDKOVA_AI }}
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - run: npm run build
+        env: { SITE_URL: "${{ vars.SITE_URL || steps.pages.outputs.base_url }}" }
       - run: npm run check
+      - name: Save new stories
+        run: |
+          git add content
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Add stories"
+          git pull --rebase origin main
+          git push
       - uses: actions/upload-pages-artifact@v5
         with: { path: dist }
       # GitHub sometimes cannot see a fresh artifact yet: wait and try once more.

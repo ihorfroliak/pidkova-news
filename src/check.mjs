@@ -11,8 +11,8 @@ for (const f of files) {
   if (h.includes('http-equiv="refresh"')) continue;
   if ((h.match(/<h1[ >]/g) ?? []).length !== 1) say('має бути рівно один h1');
   if (!/<title>[^<]{10,}/.test(h)) say('немає title');
-  // The Polish edition must not leak Ukrainian interface text; the switch link and the refused list are allowed.
-  if (/^pl[\\/]/.test(f) && !f.includes('odrzucone') && /[а-яіїєґ]/iu.test(h.replace(/<a [^>]*hreflang="uk"[^>]*>/g, ''))) say('кирилиця в польському виданні');
+  // The Polish edition must not leak Ukrainian interface text; the switch link is allowed.
+  if (/^pl[\\/]/.test(f) && /[а-яіїєґ]/iu.test(h.replace(/<a [^>]*hreflang="uk"[^>]*>/g, ''))) say('кирилиця в польському виданні');
   const ids = [...h.matchAll(/ id="([^"]+)"/g)].map(m => m[1]); if (new Set(ids).size !== ids.length) say('повторний id');
   if (/ on\w+="|javascript:/i.test(h)) say('небезпечна розмітка');
   if (/\$\{|undefined|\[object|NaN/.test(h.replace(/<script[\s\S]*?<\/script>/g, ''))) say('undefined/NaN у тексті');
@@ -22,7 +22,7 @@ for (const f of files) {
     const u = root && m[1].startsWith(root) ? m[1].slice(root.length) || '.' : m[1]; if (/^https:|^http:/.test(u) || u.startsWith('#')) continue; links++;
     if (!await exists(resolve(dist, dirname(f), u.split(/[?#]/)[0] || '.'))) say('битий лінк ' + u);
   }
-  if (/^(novyna|pl[\\/]wiadomosc)[\\/]/.test(f)) { const names = h.match(/(?:Редакції|Redakcje): ([^"]+)"/)?.[1].split(', ') ?? [], rows = (h.match(/<li><time/g) ?? []).length; if (names.length < 2) say('менше двох редакцій'); if (new Set(names).size !== names.length) say('редакція порахована двічі'); if (rows < names.length) say('редакцій більше, ніж повідомлень'); }
+if (/^(novyna|pl[\\/]wiadomosc)[\\/]/.test(f)) { if (!/class="src"><li><a href="https/.test(h)) say('немає джерела'); if (!h.includes('creativecommons.org/licenses/by-sa')) say('немає ліцензії'); if (!/id="made"/.test(h)) say('немає позначки про ШІ'); }
 }
 for (const e of ['', 'pl/']) if (!JSON.parse(await readFile(join(dist, e, 'search.json'), 'utf8')).length) bad.push(e + 'порожній пошук');
 console.log(`Сторінок: ${files.length}, внутрішніх посилань: ${links}, помилок: ${bad.length}`);
