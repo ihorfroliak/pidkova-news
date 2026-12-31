@@ -12,7 +12,8 @@
     "write": "node src/write.mjs",
     "serve": "node src/serve.mjs",
     "test": "node --test",
-    "check": "node src/check.mjs"
+    "check": "node src/check.mjs",
+    "add": "node src/write.mjs --drafts"
   },
   "dependencies": {
     "@fontsource-variable/golos-text": "^5.3.1",
