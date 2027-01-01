@@ -1,0 +1,314 @@
+[
+ {
+  "id": "chervone-more-miny-khusyty",
+  "section": "konflikty",
+  "day": "2026-12-31",
+  "weight": 9,
+  "at": 1798811483989,
+  "place": {
+   "lon": 42.3,
+   "lat": 14.6,
+   "uk": "Червоне море",
+   "pl": "Morze Czerwone"
+  },
+  "basis": [
+   {
+    "key": "wiki",
+    "url": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_31"
+   }
+  ],
+  "sources": [
+   {
+    "name": "Reuters",
+    "url": "https://www.reuters.com/world/middle-east/saudi-led-coalition-says-yemens-houthis-have-begun-laying-naval-mines-southern-2026-12-31/"
+   }
+  ],
+  "uk": {
+   "title": "Коаліція на чолі з Ер-Ріядом заявила, що хусити мінують південь Червоного моря",
+   "lead": "За її даними, військово-морські сили вже знешкодили 26 мін на міжнародних судноплавних маршрутах.",
+   "body": [
+    "Про мінування 31 грудня повідомили дві сторони, що воюють проти хуситів: очолювана Саудівською Аравією коаліція та міжнародно визнаний уряд Ємену.",
+    "Ще чотири міни, за цими повідомленнями, виявили єменські військові моряки. Їх винесло на берег в окрузі Міді."
+   ]
+  },
+  "pl": {
+   "title": "Koalicja pod wodzą Rijadu: Huti zaczęli minować południe Morza Czerwonego",
+   "lead": "Według niej siły morskie unieszkodliwiły już 26 min na międzynarodowych szlakach żeglugowych.",
+   "body": [
+    "O minowaniu poinformowały 31 grudnia dwie strony walczące z Huti: koalicja kierowana przez Arabię Saudyjską oraz uznawany międzynarodowo rząd Jemenu.",
+    "Kolejne cztery miny, jak wynika z tych komunikatów, znalazła jemeńska marynarka wojenna. Morze wyrzuciło je na brzeg w dystrykcie Midi."
+   ]
+  },
+  "by": "claude"
+ },
+ {
+  "id": "lavyna-hurez-indiia",
+  "section": "svit",
+  "day": "2026-12-31",
+  "weight": 9,
+  "at": 1798811482989,
+  "place": {
+   "lon": 74.85,
+   "lat": 34.63,
+   "uk": "Гурез",
+   "pl": "Gurez"
+  },
+  "basis": [
+   {
+    "key": "wiki",
+    "url": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_31"
+   }
+  ],
+  "sources": [
+   {
+    "name": "Al Jazeera",
+    "url": "https://www.aljazeera.com/news/2026/12/31/heaviest-snowfall-in-decades-kills-at-least-25-people-in-kashmir"
+   },
+   {
+    "name": "DW",
+    "url": "https://www.dw.com/en/india-news-scores-feared-dead-after-avalanche-buries-kashmir-village/live-80323748"
+   }
+  ],
+  "uk": {
+   "title": "Лавина в індійському Гурезі забрала життя щонайменше 65 людей",
+   "lead": "Ще десятки людей вважають зниклими безвісти.",
+   "body": [
+    "Лавина зійшла останніми днями в Гурезі, в індійському Джамму і Кашмірі. Дані про загиблих і зниклих наведено станом на 31 грудня."
+   ]
+  },
+  "pl": {
+   "title": "Co najmniej 65 osób zginęło w lawinie w Gurezie w Indiach",
+   "lead": "Dziesiątki kolejnych osób uznaje się za zaginione.",
+   "body": [
+    "Lawina zeszła w ostatnich dniach w Gurezie, w indyjskim Dżammu i Kaszmirze. Dane o zabitych i zaginionych podano według stanu na 31 grudnia."
+   ]
+  },
+  "by": "claude"
+ },
+ {
+  "id": "sudan-hedaref-udar-po-hoteliu",
+  "section": "konflikty",
+  "day": "2026-12-31",
+  "weight": 8,
+  "at": 1798811481989,
+  "place": {
+   "lon": 35.4,
+   "lat": 14.03,
+   "uk": "Гедареф",
+   "pl": "Gedaref"
+  },
+  "basis": [
+   {
+    "key": "wiki",
+    "url": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_31"
+   }
+  ],
+  "sources": [
+   {
+    "name": "Sudan Tribune",
+    "url": "https://sudantribune.com/article/322974"
+   }
+  ],
+  "uk": {
+   "title": "Авіаудар по готелю в Судані: серед загиблих оператор «Аль-Джазіри»",
+   "lead": "У місті Гедареф загинули троє цивільних.",
+   "body": [
+    "Удар стався на тлі громадянської війни в країні. Хто його завдав, у повідомленні за 31 грудня не вказано."
+   ]
+  },
+  "pl": {
+   "title": "Nalot na hotel w Sudanie. Wśród zabitych jest operator Al-Dżaziry",
+   "lead": "W mieście Gedaref zginęło troje cywilów.",
+   "body": [
+    "Do ataku doszło w czasie trwającej w kraju wojny domowej. W informacji z 31 grudnia nie wskazano, kto go przeprowadził."
+   ]
+  },
+  "by": "claude"
+ },
+ {
+  "id": "tramp-myta-kanada-avto-35",
+  "section": "ekonomika",
+  "day": "2026-12-31",
+  "weight": 8,
+  "at": 1798811480989,
+  "place": {
+   "lon": -77.04,
+   "lat": 38.9,
+   "uk": "Вашингтон",
+   "pl": "Waszyngton"
+  },
+  "basis": [
+   {
+    "key": "wiki",
+    "url": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_31"
+   }
+  ],
+  "sources": [
+   {
+    "name": "AFP",
+    "url": "https://www.afp.com/en/us-says-tariffs-canadian-vehicles-and-auto-parts-rise-35"
+   }
+  ],
+  "uk": {
+   "title": "Трамп підвищує мита на автомобілі й автозапчастини з Канади до 35%",
+   "lead": "Досі ставка становила 25%. Відповідне розпорядження президент США віддав 31 грудня.",
+   "body": [
+    "Підвищення стосується і товарів, на які поширюється торговельна угода США, Мексики та Канади: у них новою ставкою обкладатимуть компоненти неамериканського походження."
+   ]
+  },
+  "pl": {
+   "title": "Trump podnosi do 35% cła na samochody i części samochodowe z Kanady",
+   "lead": "Dotychczas stawka wynosiła 25%. Prezydent USA zarządził podwyżkę 31 grudnia.",
+   "body": [
+    "Zmiana dotyczy także towarów objętych umową handlową Stanów Zjednoczonych, Meksyku i Kanady: w ich przypadku nowa stawka obejmie komponenty pochodzące spoza USA."
+   ]
+  },
+  "by": "claude"
+ },
+ {
+  "id": "yes-indoneziia-torhovelna-uhoda",
+  "section": "ekonomika",
+  "day": "2026-12-31",
+  "weight": 7,
+  "at": 1798811479989,
+  "place": {
+   "lon": 106.85,
+   "lat": -6.2,
+   "uk": "Індонезія",
+   "pl": "Indonezja"
+  },
+  "basis": [
+   {
+    "key": "ec",
+    "url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2912"
+   }
+  ],
+  "sources": [],
+  "uk": {
+   "title": "Торговельна угода ЄС та Індонезії запрацювала з 1 січня в тимчасовому режимі",
+   "lead": "Індонезія від першого дня лібералізує 80% тарифних ліній, а з часом мита скасують для 98,5% з них.",
+   "body": [
+    "Одразу без мита до Індонезії постачатимуть машини, електрообладнання, більшість хімічних і фармацевтичних товарів з ЄС. Пільги діють і для більшості перероблених харчових продуктів, мита на які сягали 30%, а також для більшості молочних і м’ясних виробів. В Індонезії захищатимуть 221 географічне зазначення ЄС.",
+    "Єврокомісія очікує, що експортери з ЄС заощаджуватимуть на митах понад 600 млн євро на рік, а експорт до Індонезії за 15 років зросте майже на 40%. За її прогнозом, у 2042 році ВВП Євросоюзу буде на 16 млрд євро більшим, ніж був би без угоди.",
+    "Разом із торговельною почала тимчасово діяти угода про захист інвестицій. Обидві підписали 21 листопада 2026 року, а Європарламент погодив їх 16 грудня. Тимчасове застосування, пояснює Єврокомісія, дає змогу уникнути розриву: 31 грудня Індонезія вийшла із загальної системи преференцій."
+   ]
+  },
+  "pl": {
+   "title": "Umowa handlowa UE z Indonezją jest od 1 stycznia tymczasowo stosowana",
+   "lead": "Indonezja od pierwszego dnia liberalizuje 80% linii taryfowych, a docelowo cła znikną z 98,5% z nich.",
+   "body": [
+    "Od razu bez cła trafią do Indonezji unijne maszyny, sprzęt elektryczny oraz większość chemikaliów i farmaceutyków. Ulgi obejmują też większość żywności przetworzonej, na którą cła sięgały 30%, oraz większość produktów mlecznych i mięsnych. W Indonezji chronionych będzie 221 unijnych oznaczeń geograficznych.",
+    "Komisja Europejska oczekuje, że eksporterzy z UE zaoszczędzą na cłach ponad 600 mln euro rocznie, a eksport do Indonezji wzrośnie w ciągu 15 lat o prawie 40%. Według jej prognozy PKB Unii będzie w 2042 roku o 16 mld euro wyższy, niż byłby bez umowy.",
+    "Wraz z umową handlową tymczasowo stosowana jest umowa o ochronie inwestycji. Obie podpisano 21 listopada 2026 roku, a Parlament Europejski wyraził na nie zgodę 16 grudnia. Jak wyjaśnia Komisja, tymczasowe stosowanie pozwala uniknąć luki: 31 grudnia Indonezja przestała korzystać z ogólnego systemu preferencji."
+   ]
+  },
+  "by": "claude"
+ },
+ {
+  "id": "ssha-ahoa-ruanda-pivdenna-afryka",
+  "section": "ekonomika",
+  "day": "2026-12-31",
+  "weight": 7,
+  "at": 1798811478989,
+  "place": null,
+  "basis": [
+   {
+    "key": "wiki",
+    "url": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_31"
+   }
+  ],
+  "sources": [
+   {
+    "name": "AFP",
+    "url": "https://www.afp.com/en/trump-removes-south-africa-rwanda-africa-trade-deal"
+   }
+  ],
+  "uk": {
+   "title": "США позбавили Руанду та Південну Африку торговельних пільг за програмою AGOA",
+   "lead": "Преференції припинено з 1 січня 2027 року прокламацією президента Дональда Трампа.",
+   "body": [
+    "Ідеться про преференції за Законом про зростання та можливості для Африки. Трамп обґрунтував рішення тим, що обидві країни, за його твердженням, не відповідають вимогам до учасників програми."
+   ]
+  },
+  "pl": {
+   "title": "USA odebrały Rwandzie i RPA preferencje handlowe w ramach programu AGOA",
+   "lead": "Preferencje wygasły 1 stycznia 2027 roku na mocy proklamacji prezydenta Donalda Trumpa.",
+   "body": [
+    "Chodzi o ulgi wynikające z ustawy o wzroście i możliwościach dla Afryki. Trump uzasadnił decyzję tym, że oba kraje jego zdaniem nie spełniają warunków udziału w programie."
+   ]
+  },
+  "by": "claude"
+ },
+ {
+  "id": "brytaniia-zaborona-tiutiunu-2009",
+  "section": "yevropa",
+  "day": "2027-01-01",
+  "weight": 6,
+  "at": 1798811477989,
+  "place": {
+   "lon": -0.13,
+   "lat": 51.5,
+   "uk": "Велика Британія",
+   "pl": "Wielka Brytania"
+  },
+  "basis": [
+   {
+    "key": "wiki",
+    "url": "https://en.wikipedia.org/wiki/Portal:Current_events/2027_January_1"
+   }
+  ],
+  "sources": [
+   {
+    "name": "AFP via Radio New Zealand",
+    "url": "https://www.rnz.co.nz/news/world/3397366/law-creating-smoke-free-generation-enters-force-in-uk"
+   }
+  ],
+  "uk": {
+   "title": "У Великій Британії заборонили продавати тютюн народженим у 2009 році й пізніше",
+   "lead": "Закон про тютюн і вейпи 2026 року набув чинності 1 січня.",
+   "body": [
+    "Заборона поширюється на сигарети та інші тютюнові вироби. Вона прив’язана до року народження покупця."
+   ]
+  },
+  "pl": {
+   "title": "Wielka Brytania zakazała sprzedaży tytoniu osobom urodzonym w 2009 roku i później",
+   "lead": "Ustawa o tytoniu i e-papierosach z 2026 roku weszła w życie 1 stycznia.",
+   "body": [
+    "Zakaz obejmuje papierosy i inne wyroby tytoniowe. Decyduje rok urodzenia kupującego."
+   ]
+  },
+  "by": "claude"
+ },
+ {
+  "id": "nasa-zakon-misiats-mks-2032",
+  "section": "nauka",
+  "day": "2027-01-01",
+  "weight": 6,
+  "at": 1798811476989,
+  "place": null,
+  "basis": [
+   {
+    "key": "nasa",
+    "url": "https://www.nasa.gov/news-release/nasa/"
+   }
+  ],
+  "sources": [],
+  "uk": {
+   "title": "Трамп підписав закон про NASA: база на Місяці та робота МКС до 2032 року",
+   "lead": "Документ визначає напрями роботи агентства й санкціонує обсяги його фінансування на 2027 фінансовий рік.",
+   "body": [
+    "Закон, підписаний 30 грудня, підтримує повернення американських астронавтів на поверхню Місяця. Перші елементи місячної бази мають бути на місці до 31 грудня 2030 року. До 2030 року планують також розгорнути на Місяці ядерний реактор.",
+    "Використання Міжнародної космічної станції продовжено до 2032 року включно. Водночас, за словами NASA, агентство зберігає можливість перейти на комерційні станції, куди згодом мають перенести дослідження з МКС."
+   ]
+  },
+  "pl": {
+   "title": "Trump podpisał ustawę o NASA: baza na Księżycu i praca ISS do 2032 roku",
+   "lead": "Dokument wyznacza kierunki działania agencji i autoryzuje poziom jej finansowania na rok budżetowy 2027.",
+   "body": [
+    "Podpisana 30 grudnia ustawa wspiera powrót amerykańskich astronautów na powierzchnię Księżyca. Pierwsze elementy księżycowej bazy mają być na miejscu do 31 grudnia 2030 roku. Do 2030 roku planuje się też umieszczenie na Księżycu reaktora jądrowego.",
+    "Korzystanie z Międzynarodowej Stacji Kosmicznej przedłużono do końca 2032 roku. Jak podaje NASA, agencja zachowuje przy tym możliwość przejścia na stacje komercyjne, na które z czasem mają zostać przeniesione badania z ISS."
+   ]
+  },
+  "by": "claude"
+ }
+]
